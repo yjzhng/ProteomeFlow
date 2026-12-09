@@ -7,7 +7,7 @@ import { dropCiteSection, fillInstruction, releaseBody } from './releaseBody'
 const INSTRUCTION = [
   'Intro.',
   '',
-  '## Install',
+  '## Installation',
   '',
   'Get **App-{{VERSION}}-arm64.dmg**.',
   '',
@@ -41,8 +41,10 @@ describe('release body', () => {
     )!
     expect(body).toContain('App-1.0.0-arm64.dmg')
     expect(body).not.toMatch(/Cite this software|\{\{/)
-    expect(body).toContain("## What's new in 1.0.0\n\n## Features\n\n- A")
-    expect(body).not.toMatch(/<\/?(?:details|summary)\b/)
+    expect(body).toContain('<details open>\n<summary><h2>Installation</h2></summary>')
+    expect(body).toContain("<summary><h2>What's new in 1.0.0</h2></summary>\n\n- A")
+    expect(body).not.toContain('<h3>Features</h3>')
+    expect(body.match(/<\/details>/g)).toHaveLength(2)
   })
 
   it('fills the cite section from the newest earlier notes, and keeps it out of the changelog', () => {

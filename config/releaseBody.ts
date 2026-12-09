@@ -3,7 +3,7 @@
  *
  *    releases/instruction.md  — the shared general section (intro, install, cite), at the TOP of
  *                               every release; `{{VERSION}}` is the release's version.
- *    releases/v<version>.md   — that version's notes, appended as a visible Markdown section.
+ *    releases/v<version>.md   — that version's notes, appended as a collapsible section.
  *
  *  The "Cite this software" section is filled from the newest notes up to this version that give
  *  a citation (as the app's home page does — see citation.ts), and dropped while none does. A
@@ -51,5 +51,34 @@ export function releaseBody(root: string, version: string, year: string): string
       ).trimEnd() + '\n\n'
     : ''
   const notes = dropCiteSection(readFileSync(notesPath, 'utf8')).trim()
-  return `${head}## What's new in ${version}\n\n${notes}\n`
+  const citationSection = /^## Cite this software\n[\s\S]*?(?=^## |(?![\s\S]))/m
+  const cite = head.match(citationSection)?.[0].trim().replace(/^## /, '### ')
+  const noteHeadings = notes.match(/^#{2,3} .+$/gm) ?? []
+  const subsections =
+    noteHeadings.length === 1 && notes.startsWith(noteHeadings[0] + '\n')
+      ? notes.slice(noteHeadings[0].length).trimStart()
+      : notes.replace(/^## /gm, '### ')
+  const whatsNew = disclosure(
+    `What's new in ${version}`,
+    cite ? `${subsections}\n\n${cite}` : subsections,
+    true
+  )
+  const installation = /^## Installation\s*$/m
+  const instructions = head.replace(citationSection, '').replace(
+    /^## (.+)\n+([\s\S]*?)(?=^## |(?![\s\S]))/gm,
+    (_section, title: string, content: string) => {
+      const section = disclosure(title, content, title === 'Installation')
+      return (title === 'Installation' ? whatsNew + '\n' : '') + section + '\n'
+    }
+  )
+  return installation.test(head) ? instructions : instructions + whatsNew
+}
+
+function disclosure(title: string, content: string, open: boolean): string {
+  const body = content.replace(
+    /^### (.+)\n+([\s\S]*?)(?=^### |(?![\s\S]))/gm,
+    (_section, heading: string, text: string) =>
+      `<details>\n<summary><h3>${heading}</h3></summary>\n\n${text.trim()}\n\n</details>\n\n`
+  )
+  return `<details${open ? ' open' : ''}>\n<summary><h2>${title}</h2></summary>\n\n${body.trim()}\n\n</details>\n`
 }

@@ -11,7 +11,9 @@ Desktop app for exploring proteomics and other omic data: build an analysis as a
 - Runs locally: no Python, server or account.
 
 
-## Install — macOS
+## Installation
+
+### macOS
 
 1. Download the dmg for your Mac:
    - **Apple Silicon** (M1/M2/M3/M4): **ProteomeFlow-{{VERSION}}-macOS-arm64.dmg**
@@ -26,7 +28,7 @@ Terminal alternative: `xattr -dr com.apple.quarantine /Applications/ProteomeFlow
 Later versions install from the app: **Settings → About → Updates → Update now** (with ProteomeFlow in Applications).
 
 
-## Install — Windows
+### Windows
 
 1. Download **ProteomeFlow-{{VERSION}}-Windows-x64.exe** and run it (installs per-user; no admin needed).
 2. First launch may be blocked by Windows security, if so: 
@@ -36,7 +38,7 @@ Later versions install from the app: **Settings → About → Updates → Update
 Later versions install from the app: **Settings → About → Updates → Update now**.
 
 
-## Run — Linux (x86-64)
+### Linux (x86-64)
 
 Download **ProteomeFlow-{{VERSION}}-Linux-x86_64.AppImage**, make it executable, and run it:
 
@@ -48,7 +50,7 @@ chmod +x ProteomeFlow-{{VERSION}}-Linux-x86_64.AppImage
 To update on Linux, download the newer AppImage.
 
 
-## Build directly (no security block)
+### Build from source
 
 Requirement: git, Node.js.
 
@@ -109,6 +111,7 @@ cd ~/ProteomeFlow
 cd $HOME\ProteomeFlow
 powershell -ExecutionPolicy Bypass -File scripts\install-from-source.ps1
 ```
+
 
 
 ## Cite this software
