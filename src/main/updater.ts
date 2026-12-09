@@ -134,11 +134,11 @@ function redirectOf(url: string): Promise<string> {
 }
 
 /** This machine's installer in a release (as config/electron-builder.cjs names them:
- *  `<productName>-<version>-<arch>.<ext>`; Windows ships x64 only, which arm64 Windows runs). */
+ *  `<productName>-<version>-<platform>-<arch>.<ext>`; Windows ships x64 only). */
 const assetName = (version: string): string =>
   process.platform === 'darwin'
-    ? `${NAME}-${version}-${process.arch}.dmg`
-    : `${NAME}-${version}-x64.exe`
+    ? `${NAME}-${version}-macOS-${process.arch}.dmg`
+    : `${NAME}-${version}-Windows-x64.exe`
 
 /** The installer's SHA-256 (hex) from the GitHub API, or null when it's refused (rate limit,
  *  offline) or gives none. */

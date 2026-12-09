@@ -50,7 +50,7 @@ stay grey.
 - Write `releases/v<version>.md`: the main changes only, under _Features_, _Fixes_ and
   _Behaviour changes_.
 - The release page puts `releases/instruction.md` (intro, install, cite) on top, with
-  `{{VERSION}}` filled in, and this version's notes underneath in a collapsed block.
+  `{{VERSION}}` filled in, and this version's notes underneath as a visible section.
 - Citation: a `## Cite this software` section is written once, in the notes of the version that
   first has a citation. Later releases reuse the newest one. Until one exists, the cite section
   is left off.

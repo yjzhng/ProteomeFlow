@@ -72,18 +72,15 @@ module.exports = {
     { ext: 'omicexplorer-template', name: 'OmicExplorer template (legacy)', role: 'Editor' }
   ],
   win: { target: 'nsis' }, // signs automatically when CSC_LINK / CSC_KEY_PASSWORD are set
-  // Consistent, arch-tagged filenames across artifacts:
-  //   ProteomeFlow-<version>-<arch>.{dmg,exe}
-  // Defaults otherwise drop the arch on x64 dmgs and use "ProteomeFlow Setup
-  // <version>.exe" (spaces, no arch) for the installer.
-  dmg: { artifactName: '${productName}-${version}-${arch}.${ext}' },
+  // Include both the platform and architecture in the download filename.
+  dmg: { artifactName: '${productName}-${version}-macOS-${arch}.${ext}' },
   nsis: {
-    artifactName: '${productName}-${version}-${arch}.${ext}',
+    artifactName: '${productName}-${version}-Windows-${arch}.${ext}',
     // Badged so neither is taken for the app: the setup .exe a download mark, the uninstaller a
     // bin (otherwise it inherits the installer's). Both from scripts/make-badge-icons.py.
     installerIcon: 'installerIcon.ico',
     uninstallerIcon: 'uninstallerIcon.ico'
   },
-  linux: { target: 'AppImage', artifactName: '${productName}-${version}-${arch}.${ext}' },
+  linux: { target: 'AppImage', artifactName: '${productName}-${version}-Linux-${arch}.${ext}' },
   ...(publish ? { publish } : {})
 }

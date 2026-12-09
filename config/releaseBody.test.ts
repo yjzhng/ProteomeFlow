@@ -41,9 +41,8 @@ describe('release body', () => {
     )!
     expect(body).toContain('App-1.0.0-arm64.dmg')
     expect(body).not.toMatch(/Cite this software|\{\{/)
-    expect(body).toContain(
-      "<summary><b>What's new in 1.0.0</b></summary>\n\n## Features\n\n- A\n\n</details>"
-    )
+    expect(body).toContain("## What's new in 1.0.0\n\n## Features\n\n- A")
+    expect(body).not.toMatch(/<\/?(?:details|summary)\b/)
   })
 
   it('fills the cite section from the newest earlier notes, and keeps it out of the changelog', () => {

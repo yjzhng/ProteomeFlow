@@ -3,8 +3,7 @@
  *
  *    releases/instruction.md  — the shared general section (intro, install, cite), at the TOP of
  *                               every release; `{{VERSION}}` is the release's version.
- *    releases/v<version>.md   — that version's notes only, appended UNDER it inside a collapsed
- *                               <details> block, so the install section stays in view.
+ *    releases/v<version>.md   — that version's notes, appended as a visible Markdown section.
  *
  *  The "Cite this software" section is filled from the newest notes up to this version that give
  *  a citation (as the app's home page does — see citation.ts), and dropped while none does. A
@@ -52,6 +51,5 @@ export function releaseBody(root: string, version: string, year: string): string
       ).trimEnd() + '\n\n'
     : ''
   const notes = dropCiteSection(readFileSync(notesPath, 'utf8')).trim()
-  // Blank lines around the notes so GitHub renders the Markdown inside the disclosure.
-  return `${head}<details>\n<summary><b>What's new in ${version}</b></summary>\n\n${notes}\n\n</details>\n`
+  return `${head}## What's new in ${version}\n\n${notes}\n`
 }

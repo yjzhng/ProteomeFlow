@@ -1,7 +1,6 @@
 Desktop app for exploring proteomics and other omic data: build an analysis as a workflow of steps, then explore linked, interactive plots.
 
-<details>
-<summary><b>Highlights</b></summary>
+## Highlights
 
 - **Workflow editor**: chain Load data → Clean data → Compare → plots on a canvas or as a form, saved in one project file.
 - **Import**: your own data, samplesheet and metadata files, or one raw export (DIA-NN, Spectronaut, MaxQuant or any matrix) set up in a guided import, with annotations fetched for you.
@@ -11,14 +10,12 @@ Desktop app for exploring proteomics and other omic data: build an analysis as a
 - **Export**: plots as SVG / PNG / PDF, tables as CSV / XLSX.
 - Runs locally: no Python, server or account.
 
-</details>
 
-<details>
-<summary><b>Install — macOS</b></summary>
+## Install — macOS
 
 1. Download the dmg for your Mac:
-   - **Apple Silicon** (M1/M2/M3/M4): **ProteomeFlow-{{VERSION}}-arm64.dmg**
-   - **Intel**: **ProteomeFlow-{{VERSION}}-x64.dmg**
+   - **Apple Silicon** (M1/M2/M3/M4): **ProteomeFlow-{{VERSION}}-macOS-arm64.dmg**
+   - **Intel**: **ProteomeFlow-{{VERSION}}-macOS-x64.dmg**
 2. Open it and drag **ProteomeFlow** to Applications.
 3. First launch (ad-hoc signed, not notarized):
    - **macOS 15 (Sequoia) or newer:** double-click ProteomeFlow → a "not opened" alert → **System Settings → Privacy & Security** → **Open Anyway**.
@@ -28,36 +25,30 @@ Terminal alternative: `xattr -dr com.apple.quarantine /Applications/ProteomeFlow
 
 Later versions install from the app: **Settings → About → Updates → Update now** (with ProteomeFlow in Applications).
 
-</details>
 
-<details>
-<summary><b>Install — Windows</b></summary>
+## Install — Windows
 
-1. Download **ProteomeFlow-{{VERSION}}-x64.exe** and run it (installs per-user; no admin needed).
+1. Download **ProteomeFlow-{{VERSION}}-Windows-x64.exe** and run it (installs per-user; no admin needed).
 2. First launch may be blocked by Windows security, if so: 
    - **SmartScreen** may warn "Windows protected your PC" → click **More info** → **Run anyway**.
    - Alternatively, if the file itself is blocked: **right-click** the .exe installer → Under **Properties** tab → check **Unblock** at the bottom → **OK** then run.
 
 Later versions install from the app: **Settings → About → Updates → Update now**.
 
-</details>
 
-<details>
-<summary><b>Run — Linux (x86-64)</b></summary>
+## Run — Linux (x86-64)
 
-Download **ProteomeFlow-{{VERSION}}-x86_64.AppImage**, make it executable, and run it:
+Download **ProteomeFlow-{{VERSION}}-Linux-x86_64.AppImage**, make it executable, and run it:
 
 ```sh
-chmod +x ProteomeFlow-{{VERSION}}-x86_64.AppImage
-./ProteomeFlow-{{VERSION}}-x86_64.AppImage
+chmod +x ProteomeFlow-{{VERSION}}-Linux-x86_64.AppImage
+./ProteomeFlow-{{VERSION}}-Linux-x86_64.AppImage
 ```
 
 To update on Linux, download the newer AppImage.
 
-</details>
 
-<details>
-<summary><b>Build directly (no security block)</b></summary>
+## Build directly (no security block)
 
 Requirement: git, Node.js.
 
@@ -119,7 +110,6 @@ cd $HOME\ProteomeFlow
 powershell -ExecutionPolicy Bypass -File scripts\install-from-source.ps1
 ```
 
-</details>
 
 ## Cite this software
 
