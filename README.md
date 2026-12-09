@@ -10,8 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yjzhng/ProteomeFlow/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/yjzhng/ProteomeFlow"></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey">
+  <a href="https://github.com/yjzhng/ProteomeFlow/releases"><img alt="Latest stable release" src="https://img.shields.io/github/v/release/yjzhng/ProteomeFlow?label=stable"></a>
+  <a href="https://github.com/yjzhng/ProteomeFlow/releases?q=beta"><img alt="Latest beta release" src="https://img.shields.io/github/v/release/yjzhng/ProteomeFlow?include_prereleases&amp;filter=v*-beta.*&amp;label=beta"></a>
+  <img alt="Platforms: macOS, Windows, Linux" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
@@ -94,8 +95,8 @@ already set up. Each one uses a small cut of published data:
 
 ## Install
 
-Download the latest installer from
-[Releases](https://github.com/yjzhng/ProteomeFlow/releases/latest):
+Download an installer from
+[Releases](https://github.com/yjzhng/ProteomeFlow/releases), including beta builds:
 
 | Platform                      | File                                                  |
 | ----------------------------- | ----------------------------------------------------- |

@@ -45,11 +45,11 @@ Later versions install from the app: **Settings → About → Updates → Update
 <details>
 <summary><b>Run — Linux (x86-64)</b></summary>
 
-Download **ProteomeFlow-{{VERSION}}-x64.AppImage**, make it executable, and run it:
+Download **ProteomeFlow-{{VERSION}}-x86_64.AppImage**, make it executable, and run it:
 
 ```sh
-chmod +x ProteomeFlow-{{VERSION}}-x64.AppImage
-./ProteomeFlow-{{VERSION}}-x64.AppImage
+chmod +x ProteomeFlow-{{VERSION}}-x86_64.AppImage
+./ProteomeFlow-{{VERSION}}-x86_64.AppImage
 ```
 
 To update on Linux, download the newer AppImage.
