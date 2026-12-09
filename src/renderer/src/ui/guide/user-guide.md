@@ -33,7 +33,7 @@
 # Getting started
 
 An analysis is a **workflow** of steps, from loading data to plots. A **project** holds your
-workflows, their settings and results in one `.omicexplorer` file.
+workflows, their settings and results in one `.proteomeflow` file.
 
 ```tiles
 load | Your data files, or one raw export set up in the interactive import.
@@ -43,7 +43,7 @@ plotGroup | Volcano, heatmap, cluster, response curves, enrichment, STRING…
 ```
 
 - Start with **＋ New project** on the home screen, or open a recent one. Double-clicking a
-  `.omicexplorer` file opens it in its own window; several projects can be open at once.
+  `.proteomeflow` file opens it in its own window; several projects can be open at once.
 - A project can use several **data folders** and hold several **workflows**, for example to compare
   methods on the same data.
 
@@ -87,7 +87,7 @@ my_folder/
     mydata_datamatrix.csv | data matrix, wide or long
     mydata_samplesheet.csv | sample → conditions
     mydata_metadata.csv | optional: ID → gene + annotations
-  My Study_data/ | named after My Study.omicexplorer
+  My Study_data/ | named after My Study.proteomeflow
     Workflow 1/ | named after the workflow
       input/ | files made by the interactive import
       output/ | one folder per step: its downloads

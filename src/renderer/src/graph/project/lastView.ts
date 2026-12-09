@@ -1,6 +1,6 @@
 /** Where the user was in a project (folder, workflow, page, Results tab), remembered per project
  *  path in localStorage as they navigate — so reopening resumes there even when nothing was
- *  saved since (moving around isn't an edit and shouldn't dirty the file). The `.omicexplorer`
+ *  saved since (moving around isn't an edit and shouldn't dirty the file). The `.proteomeflow`
  *  file carries the same fields as a fallback for a project opened on another machine. */
 export interface LastView {
   folderId: string | null
@@ -9,7 +9,7 @@ export interface LastView {
   resultsTab: string | null
 }
 
-const KEY = 'omicexplorer-last-view'
+const KEY = 'proteomeflow-last-view'
 const MAX = 24
 
 type Stored = Record<string, LastView & { ts: number }>

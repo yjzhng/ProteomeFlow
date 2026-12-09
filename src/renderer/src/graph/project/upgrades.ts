@@ -18,6 +18,7 @@
  * engine aren't recomputed (a step that changes a computation should mark those steps for re-run).
  */
 import { groupedOrder } from '../canvas/frameOrder'
+import { isNewerRelease } from '../../../../shared/releaseVersion'
 import { geneMaskKey } from './geneMask'
 import { wrapLonePlots } from '../results/plotGroups'
 import { renameStoredResults } from './resultPack'
@@ -505,17 +506,6 @@ export function upgradeProjectFile(raw: RawProject, ctx: UpgradeContext): RawPro
   // a development build may have saved before the step was added — and so does every step on a
   // file from before 0.3.5, which names none.
   const savedBy = typeof raw.appVersion === 'string' ? raw.appVersion : null
-  for (const u of UPGRADES) if (!savedBy || !newerThan(savedBy, u.since)) u.run(raw, ctx)
+  for (const u of UPGRADES) if (!savedBy || !isNewerRelease(savedBy, u.since)) u.run(raw, ctx)
   return raw
-}
-
-/** Whether release `a` is later than release `b` (as project.ts's isNewerVersion). */
-function newerThan(a: string, b: string): boolean {
-  const pa = a.split('.').map((n) => parseInt(n, 10) || 0)
-  const pb = b.split('.').map((n) => parseInt(n, 10) || 0)
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const d = (pa[i] || 0) - (pb[i] || 0)
-    if (d !== 0) return d > 0
-  }
-  return false
 }

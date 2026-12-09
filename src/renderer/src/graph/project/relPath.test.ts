@@ -4,9 +4,9 @@ import { dirOf, relativeTo, resolveFrom } from './relPath'
 
 describe('relPath', () => {
   it('finds the folder of a file', () => {
-    expect(dirOf('/Users/a/study/p.omicexplorer')).toBe('/Users/a/study')
-    expect(dirOf('C:\\data\\p.omicexplorer')).toBe('C:\\data')
-    expect(dirOf('/p.omicexplorer')).toBe('/')
+    expect(dirOf('/Users/a/study/p.proteomeflow')).toBe('/Users/a/study')
+    expect(dirOf('C:\\data\\p.proteomeflow')).toBe('C:\\data')
+    expect(dirOf('/p.proteomeflow')).toBe('/')
   })
 
   it('relates POSIX paths: inside, beside, above, same', () => {

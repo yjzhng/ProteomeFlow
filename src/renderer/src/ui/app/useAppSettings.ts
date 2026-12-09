@@ -38,7 +38,7 @@ export type ExportBackground = 'white' | 'transparent'
 /** DPI choices offered wherever a plot is rasterised (copy defaults, per-tile download, export). */
 export const DPI_CHOICES = [96, 150, 300, 600] as const
 
-const KEY = 'omicexplorer-settings'
+const KEY = 'proteomeflow-settings'
 
 /** How the app presents the pipeline and its output.
  *  - `flow`: the React Flow canvas + the drag/resize results dashboard (the default).

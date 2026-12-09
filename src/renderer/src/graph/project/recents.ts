@@ -6,7 +6,7 @@ export interface RecentProject {
   ts: number
 }
 
-const KEY = 'omicexplorer-recent-projects'
+const KEY = 'proteomeflow-recent-projects'
 const MAX = 12
 
 export function loadRecents(): RecentProject[] {

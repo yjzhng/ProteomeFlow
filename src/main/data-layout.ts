@@ -13,7 +13,7 @@ import { app, ipcMain, shell } from 'electron'
 
 /** One app run's scratch root; an unsaved project writes under `<scratch>/<folder id>/…`. Removed
  *  on quit (an unsaved project's files go with it, like its unsaved edits). */
-const scratch = join(tmpdir(), `omicexplorer-scratch-${process.pid}`)
+const scratch = join(tmpdir(), `proteomeflow-scratch-${process.pid}`)
 
 export interface DirOp {
   from: string
@@ -87,7 +87,8 @@ async function applyDirOps(ops: DirOp[]): Promise<DirOpResult[]> {
   // Phase 2: each op to its target.
   for (const [i, op] of ops.entries()) {
     if (out[i].error) continue
-    if (op.from === op.to) {
+    // Save As can change just the project extension. It still needs a separate data directory.
+    if (op.from === op.to && op.mode !== 'copy') {
       out[i] = { from: op.from, to: op.to, ok: true, skipped: !(await exists(op.from)) }
       continue
     }

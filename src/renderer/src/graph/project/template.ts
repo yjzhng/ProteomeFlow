@@ -1,4 +1,4 @@
-/** Project templates (`.omicexplorer-template`): a project's structure — its folders' workflows —
+/** Project templates (`.proteomeflow-template`): a project's structure — its folders' workflows —
  *  without its data, to start new projects from (see the store's newFromTemplate). What else it
  *  keeps is chosen per section when it's saved (TEMPLATE_SECTIONS): every tile's settings by their
  *  role (graph/config/roles.ts) — analysis, look, import — wherever the tile is. A template never holds
@@ -33,9 +33,8 @@ export const DEFAULT_TEMPLATE_SECTIONS: TemplateSections = {
   geneSets: false
 }
 
-export const TEMPLATE_EXT = 'omicexplorer-template'
-
 export interface TemplateFile extends Omit<ProjectFile, 'format'> {
+  /** Stable wire identifier, independent of the filename extension. */
   format: 'omicexplorer-template'
   /** what was kept when it was saved */
   sections: TemplateSections
@@ -151,7 +150,7 @@ export function serializeTemplate(t: TemplateFile): string {
 /** A new (unsaved) project from a template's text: its folders and workflows, each folder waiting
  *  for a data folder to be picked. Throws when the text isn't a template. */
 export function projectFromTemplate(text: string): ProjectFile {
-  if (!isTemplateText(text)) throw new Error('Not an OmicExplorer template.')
+  if (!isTemplateText(text)) throw new Error('Not an ProteomeFlow template.')
   const p = deserializeProject(text)
   return { ...p, folders: p.folders.map((f) => ({ ...f, path: '' })), view: 'canvas' }
 }

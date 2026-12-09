@@ -11,7 +11,7 @@ installGlobalErrorHandlers()
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
-    <ErrorBoundary label="OmicExplorer" where="render-app" variant="app">
+    <ErrorBoundary label="ProteomeFlow" where="render-app" variant="app">
       <App />
     </ErrorBoundary>
   </React.StrictMode>

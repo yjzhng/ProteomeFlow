@@ -23,6 +23,8 @@ compat/screenshots
 compat/diffs
 
 # Local real-data projects and their backups — never commit (sensitive data)
+/*.proteomeflow
+*.proteomeflow.bak
 /*.omicexplorer
 *.omicexplorer.bak
 demo_project/
@@ -32,6 +34,7 @@ test_project/
 # sources listed in local/test_examples/datasets.csv), benchmarks, design docs, UI mockups,
 # manuscript drafts
 /local/
+/.mockups/
 
 # Documents dropped at the repo root (drafts belong in local/manuscript/)
 /*.pdf

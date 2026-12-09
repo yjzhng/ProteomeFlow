@@ -1,5 +1,5 @@
 /**
- * The app's error log: one JSON line per error, in `<userData>/logs/omicexplorer.log`, rotated to
+ * The app's error log: one JSON line per error, in `<userData>/logs/proteomeflow.log`, rotated to
  * `.1` past 2 MB. The renderer reports what it catches (renderer/src/shared/diagnostics.ts →
  * `log:write`); the main process adds its own uncaught errors and a renderer or worker process
  * that died. Help › Show Log File opens it; Help › Copy Diagnostics puts the session's errors and
@@ -13,7 +13,7 @@ import { app, ipcMain } from 'electron'
 const MAX_BYTES = 2 * 1024 * 1024
 
 export const logDir = (): string => join(app.getPath('userData'), 'logs')
-export const logFile = (): string => join(logDir(), 'omicexplorer.log')
+export const logFile = (): string => join(logDir(), 'proteomeflow.log')
 
 /** Append one entry (best-effort: logging never throws). */
 export function writeLog(entry: Record<string, unknown>): void {

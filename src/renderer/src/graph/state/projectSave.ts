@@ -1,10 +1,11 @@
 /** The project slice's save part: save and save as (laying the folders out on disk), saving a
  *  template and starting a project from one, and the save error / warning. */
 import { reportError } from '../../shared/diagnostics'
+import { PROJECT_SUFFIX, TEMPLATE_EXT } from '../../../../shared/projectExtensions'
 import { serializeProjectChunks } from '../project/project'
 import { pushRecent } from '../project/recents'
 import type { Getter, GraphState, StoreSet } from '../store'
-import { buildTemplate, serializeTemplate, TEMPLATE_EXT } from '../project/template'
+import { buildTemplate, serializeTemplate } from '../project/template'
 import { syncActiveSlot } from './shared'
 import { applyDiskLayout } from './projectDisk'
 import { buildMethods, methodsSheet } from '../methods/summary'
@@ -61,7 +62,7 @@ export function projectSaveSlice(
     saveProjectAs: async () => {
       const path = await window.api.pickProjectSavePath(get().projectName)
       if (!path) return false
-      const name = (path.split(/[/\\]/).pop() ?? 'project').replace(/\.omicexplorer$/i, '')
+      const name = (path.split(/[/\\]/).pop() ?? 'project').replace(PROJECT_SUFFIX, '')
       syncActiveSlot(get, set)
       const prevPath = get().projectPath
       // A folder that points into the session scratch (an example project's) would leave its data
@@ -114,7 +115,7 @@ export function projectSaveSlice(
       const path = await window.api.pickSavePath({
         defaultPath: `${get().projectName}.${TEMPLATE_EXT}`,
         ext: TEMPLATE_EXT,
-        typeName: 'OmicExplorer template'
+        typeName: 'ProteomeFlow template'
       })
       if (!path) return false
       syncActiveSlot(get, set)
@@ -129,7 +130,7 @@ export function projectSaveSlice(
       return true
     },
     exportMethods: async () => {
-      // the window opens in the project's folder (beside its .omicexplorer file); an unsaved
+      // the window opens in the project's folder (beside its .proteomeflow file); an unsaved
       // project has none, so it opens where the system last saved
       const file = `${get().projectName} methods.xlsx`
       const at = get().projectPath

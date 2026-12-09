@@ -34,7 +34,7 @@ interface UniEntry {
 let seedStore: { byAcc: Record<string, UniEntry> } | null = null
 let written: { byAcc: Record<string, UniEntry> } | null = null
 vi.mock('./cache', () => ({
-  cacheRoot: () => '/tmp/omicexplorer-test',
+  cacheRoot: () => '/tmp/proteomeflow-test',
   readJson: async () => seedStore,
   writeJson: async (_p: string, v: unknown) => void (written = v as typeof written)
 }))

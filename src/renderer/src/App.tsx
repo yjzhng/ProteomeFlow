@@ -27,6 +27,7 @@ import { UserGuide } from './ui/guide/UserGuide'
 import { TutorialOverlay } from './ui/tutorial/TutorialOverlay'
 import { useUiTheme } from './ui/app/useUiTheme'
 import { useUpdateCheck } from './ui/app/useUpdateCheck'
+import { PROJECT_OR_TEMPLATE_SUFFIX } from '../../shared/projectExtensions'
 
 export default function App() {
   // A window opened for a project file (double-clicked in Finder) opens it. Main hands the path
@@ -57,7 +58,7 @@ export default function App() {
   const update = useUpdateCheck()
   const [silenced, setSilenced] = useState(() => {
     try {
-      return localStorage.getItem('omicexplorer.silenceUpdates') === '1'
+      return localStorage.getItem('proteomeflow.silenceUpdates') === '1'
     } catch {
       return false
     }
@@ -66,7 +67,7 @@ export default function App() {
     setSilenced((s) => {
       const next = !s
       try {
-        localStorage.setItem('omicexplorer.silenceUpdates', next ? '1' : '0')
+        localStorage.setItem('proteomeflow.silenceUpdates', next ? '1' : '0')
       } catch {
         /* storage unavailable — keep in-memory only */
       }
@@ -78,7 +79,7 @@ export default function App() {
   // A project still loading: named in the notice, by its file name.
   const opening = useGraph((s) => s.opening)
   const openingLabel = opening
-    ? `Opening ${(opening.split(/[/\\]/).pop() ?? opening).replace(/\.omicexplorer$/i, '')}…`
+    ? `Opening ${(opening.split(/[/\\]/).pop() ?? opening).replace(PROJECT_OR_TEMPLATE_SUFFIX, '')}…`
     : null
   const goHome = useGraph((s) => s.goHome)
   const initProject = useGraph((s) => s.initProject)

@@ -34,7 +34,7 @@ export function registerCloseGuard(): void {
         type: 'warning',
         buttons: ['OK'],
         noLink: true,
-        message: `“${name}” was created by a newer version of OmicExplorer (v${savedBy}).`,
+        message: `“${name}” was created by a newer version of ProteomeFlow (v${savedBy}).`,
         detail: `Current version v${current} is lower. Please update to v${savedBy} or later to avoid potential issues.`
       }
       await (win ? dialog.showMessageBox(win, opts) : dialog.showMessageBox(opts))

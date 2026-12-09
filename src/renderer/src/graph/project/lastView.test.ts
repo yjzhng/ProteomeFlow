@@ -19,19 +19,19 @@ describe('last view memory', () => {
   beforeEach(stubStorage)
 
   it('round-trips a position per project path', () => {
-    saveLastView('/a.omicexplorer', {
+    saveLastView('/a.proteomeflow', {
       folderId: 'f1',
       workflowId: 'w2',
       view: 'results',
       resultsTab: 'compare-3'
     })
-    expect(loadLastView('/a.omicexplorer')).toEqual({
+    expect(loadLastView('/a.proteomeflow')).toEqual({
       folderId: 'f1',
       workflowId: 'w2',
       view: 'results',
       resultsTab: 'compare-3'
     })
-    expect(loadLastView('/b.omicexplorer')).toBeNull()
+    expect(loadLastView('/b.proteomeflow')).toBeNull()
   })
 
   it('overwrites the same path and keeps other projects', () => {
@@ -44,9 +44,9 @@ describe('last view memory', () => {
   })
 
   it('tolerates garbage in storage', () => {
-    localStorage.setItem('omicexplorer-last-view', '{not json')
+    localStorage.setItem('proteomeflow-last-view', '{not json')
     expect(loadLastView('/a')).toBeNull()
-    localStorage.setItem('omicexplorer-last-view', JSON.stringify({ '/a': { view: 'bogus' } }))
+    localStorage.setItem('proteomeflow-last-view', JSON.stringify({ '/a': { view: 'bogus' } }))
     expect(loadLastView('/a')).toEqual({
       folderId: null,
       workflowId: null,

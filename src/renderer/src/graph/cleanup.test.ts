@@ -46,7 +46,7 @@ const step = (id: string, kind: string, config: Record<string, unknown> = {}): G
 describe('project folder clean-up', () => {
   it('lists what the project no longer uses, and nothing it does', async () => {
     useGraph.setState({
-      projectPath: '/data/P.omicexplorer',
+      projectPath: '/data/P.proteomeflow',
       projectName: 'P',
       activeFolderId: 'f',
       activeWorkflowId: 'w',

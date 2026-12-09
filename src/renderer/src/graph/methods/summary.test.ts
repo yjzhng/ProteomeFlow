@@ -81,7 +81,7 @@ describe('methods summary', () => {
     // the project's lines: label in A, value in E (as every value)
     expect(rows.slice(0, 3)).toEqual([
       ['Project', '', '', '', 'P'],
-      ['Exported with', '', '', '', 'OmicExplorer 0.6.2'],
+      ['Exported with', '', '', '', 'ProteomeFlow 0.6.2'],
       ['Exported on', '', '', '', m.written.slice(0, 10)]
     ])
     expect(styles.rows).toHaveLength(rows.length)
@@ -93,7 +93,7 @@ describe('methods summary', () => {
     const step = at(1, 'Cleaned (Clean data)')
     expect(styles.rows[step]).toBe('bold')
     expect(rows[step + 1]).toEqual(['', '', 'Input', '', 'Load data'])
-    expect(rows[step + 2]).toEqual(['', '', 'Status', '', 'run 2026-12-03 with OmicExplorer 0.6.2'])
+    expect(rows[step + 2]).toEqual(['', '', 'Status', '', 'run 2026-12-03 with ProteomeFlow 0.6.2'])
     expect(rows[step + 3]).toEqual(['', '', '', 'Parameter', 'Value'])
     // a section in C (italic), its parameters in D, their values in E
     const lt = at(3, 'log-transform', step)

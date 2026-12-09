@@ -46,6 +46,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          VERSION=$(node -p 'require("./package.json").version')
+          if [[ "$TAG" != "v$VERSION" ]]; then
+            echo "Tag $TAG does not match package version $VERSION" >&2
+            exit 1
+          fi
+          prerelease=false
+          if [[ "$VERSION" == *-* ]]; then
+            prerelease=true
+          fi
           exists=$(gh release view "$TAG" >/dev/null 2>&1 && echo yes || echo no)
           body="$(mktemp)"
           status=0
@@ -54,14 +63,16 @@ jobs:
             # Repo files are the source of truth: create with the body, or sync an existing
             # release's body from it (overwrites any web edits for this tag).
             if [ "$exists" = no ]; then
-              gh release create "$TAG" --title "OmicExplorer ${TAG#v}" --notes-file "$body"
+              gh release create "$TAG" --prerelease="$prerelease" --title "ProteomeFlow ${TAG#v}" --notes-file "$body"
             else
-              gh release edit "$TAG" --notes-file "$body"
+              gh release edit "$TAG" --prerelease="$prerelease" --notes-file "$body"
             fi
           elif [ "$status" = 2 ]; then
             # No version notes file → auto-generated notes so the tag still ships.
             if [ "$exists" = no ]; then
-              gh release create "$TAG" --title "OmicExplorer ${TAG#v}" --generate-notes
+              gh release create "$TAG" --prerelease="$prerelease" --title "ProteomeFlow ${TAG#v}" --generate-notes
+            else
+              gh release edit "$TAG" --prerelease="$prerelease"
             fi
           else
             exit "$status"
@@ -79,6 +90,9 @@ jobs:
           - os: windows-latest
             args: --win nsis --x64
             files: dist/*.exe
+          - os: ubuntu-latest
+            args: --linux AppImage --x64
+            files: dist/*.AppImage
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -99,7 +113,7 @@ jobs:
       - name: Package installer(s)
         run: npx electron-builder ${{ matrix.args }} --publish never --config config/electron-builder.cjs
       # gh + git-bash (available on the Windows runner too) so one step covers
-      # both OSes; --clobber lets a re-run replace same-named assets.
+      # all runners; --clobber lets a re-run replace same-named assets.
       - name: Attach to the release
         shell: bash
         env:

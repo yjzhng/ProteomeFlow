@@ -42,7 +42,7 @@ import { StepPanel } from './StepPanel'
 
 /** The drag payload's MIME type. Checked on every drop target so an unrelated drag (a file, a text
  *  selection) can't be mistaken for a tile being moved. */
-const DRAG_TYPE = 'application/x-omicexplorer-step'
+const DRAG_TYPE = 'application/x-proteomeflow-step'
 
 export function FormWorkflow(): ReactNode {
   // There is no canvas here, but the config panels are shared with it and their `Select` reads the

@@ -7,9 +7,9 @@ export type ThemeMode = 'dark' | 'light'
 /** What the user picked; `auto` follows the OS `prefers-color-scheme`. */
 export type ThemePreference = 'dark' | 'light' | 'auto'
 
-const KEY = 'omicexplorer-theme'
-const ACCENT_KEY = 'omicexplorer-accent'
-const CUSTOM_KEY = 'omicexplorer-accent-custom'
+const KEY = 'proteomeflow-theme'
+const ACCENT_KEY = 'proteomeflow-accent'
+const CUSTOM_KEY = 'proteomeflow-accent-custom'
 
 /** The OS's current colour scheme (defaults to dark if unavailable). */
 function systemMode(): ThemeMode {

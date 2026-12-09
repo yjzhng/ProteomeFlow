@@ -1,19 +1,17 @@
 cff-version: 1.2.0
-message: 'If you use OmicExplorer in your work, please cite it as below.'
+message: 'If you use ProteomeFlow in your work, please cite it as below.'
 type: software
-title: OmicExplorer
+title: ProteomeFlow
 abstract: >-
-  Desktop app for omic data analysis: load sample × gene/protein matrices, build analysis
-  pipelines in a flow-based editor, and explore live interactive visualizations and
-  multi-condition comparisons.
+  Open-source desktop app for exploring proteomics and other omic data: build an analysis as a workflow of
+  steps, then explore linked, interactive plots instantly.
 authors:
   - given-names: Yujia
     family-names: Zhang
     affiliation: The Francis Crick Institute
-version: 0.6.2
-date-released: '2026-12-08'
+version: 1.0.0
 license: MIT
-repository-code: 'https://github.com/yjzhng/OmicExplorer'
+repository-code: 'https://github.com/yjzhng/ProteomeFlow'
 url: 'https://yjzhng.github.io/open-bioware/apps/omicexplorer/'
 keywords:
   - proteomics

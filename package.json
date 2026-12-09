@@ -1,7 +1,7 @@
 {
-  "name": "omicexplorer",
-  "productName": "OmicExplorer",
-  "version": "0.6.2",
+  "name": "proteomeflow",
+  "productName": "ProteomeFlow",
+  "version": "1.0.0",
   "description": "Desktop app for omic data analysis: load sample × gene/protein matrices, build analysis pipelines in a flow-based editor, and explore live interactive visualizations and multi-condition comparisons.",
   "appConfig": {
     "appIdNamespace": "tech.yjzhng",
@@ -74,7 +74,6 @@
     "cap:sync": "npm run build && cap sync",
     "cap:ios": "npm run build && cap run ios",
     "cap:android": "npm run build && cap run android",
-    "ship": "node scripts/ship.mjs",
     "compat": "node scripts/compat.mjs",
     "compat:update": "node scripts/compat.mjs --update",
     "compat:mobile": "node scripts/compat-mobile.mjs",

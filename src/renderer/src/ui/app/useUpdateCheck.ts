@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { isNewerRelease } from '../../../../shared/releaseVersion'
 
 // "Is there a newer release?": compares the app's bundled version (__APP_VERSION__, injected at
 // build time) against the latest GitHub release, and surfaces a dot on the settings gear + the
@@ -7,7 +8,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 // `restart` its actions. One check per app session, and one per "Check now"; a failure (offline)
 // shows no update, and the Updates section says it failed. Adapted from the sibling UniOme app's
 // useUpdateCheck.
-const REPO = 'yjzhng/OmicExplorer'
+const REPO = 'yjzhng/ProteomeFlow'
 export const REPO_URL = `https://github.com/${REPO}`
 export const RELEASES_URL = `${REPO_URL}/releases`
 
@@ -34,22 +35,6 @@ export interface UpdateInfo {
 
 export type InstallState = Awaited<ReturnType<typeof window.api.updateState>>
 
-/** Compare dotted versions numerically ("0.2.0" > "0.1.5"); tolerant of a leading "v". */
-function isNewer(a: string, b: string): boolean {
-  const pa = a
-    .replace(/^v/, '')
-    .split('.')
-    .map((n) => parseInt(n, 10) || 0)
-  const pb = b
-    .replace(/^v/, '')
-    .split('.')
-    .map((n) => parseInt(n, 10) || 0)
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const d = (pa[i] || 0) - (pb[i] || 0)
-    if (d !== 0) return d > 0
-  }
-  return false
-}
 
 /** The main process's update state, kept current. */
 function useInstallState(): InstallState {
@@ -100,7 +85,7 @@ export function useUpdateCheck(): UpdateInfo {
         }
         setState({
           latest: rel.version,
-          updateAvailable: isNewer(rel.version, current),
+          updateAvailable: isNewerRelease(rel.version, current),
           releaseUrl: rel.url || RELEASES_URL,
           checking: false,
           failed: false

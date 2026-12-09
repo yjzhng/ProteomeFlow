@@ -1,6 +1,6 @@
 /**
  * Interactive matrix adapter: convert a general wide data matrix (one value column per
- * sample, plus annotation columns) into OmicExplorer's three standard inputs, so the
+ * sample, plus annotation columns) into ProteomeFlow's three standard inputs, so the
  * existing Load + Standardize pipeline consumes it unchanged. The user classifies columns
  * and assigns conditions in the wizard; the constants below are only default guesses (tuned
  * for a DIA-NN protein-group table) that the user can override. Emits:

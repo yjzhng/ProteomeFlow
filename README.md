@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="build-resources/icon.png" width="96" alt="OmicExplorer icon">
+  <img src="build-resources/icon.png" width="96" alt="ProteomeFlow icon">
 </p>
 
-<h1 align="center">OmicExplorer</h1>
+<h1 align="center">ProteomeFlow</h1>
 
 <p align="center">
   Open-source desktop app for exploring proteomics and other omic data: build an analysis as a workflow of
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yjzhng/OmicExplorer/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/yjzhng/OmicExplorer"></a>
+  <a href="https://github.com/yjzhng/ProteomeFlow/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/yjzhng/ProteomeFlow"></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
@@ -24,7 +24,8 @@
 ## Features
 
 - **Workflow editor**: chain steps on a canvas or as a form, e.g. Load data → Clean data →
-  Compare → plots. Save the whole analysis in one `.omicexplorer` project file.
+  Compare → plots. Save the whole analysis in one `.proteomeflow` project file.
+  Existing OmicExplorer projects and templates still open. **Save As** writes the new project extension.
 - **Import**: read your own data, samplesheet and metadata files, or turn one raw export
   (DIA-NN, Spectronaut, MaxQuant or any matrix) into those files with a guided import. Annotations
   (GO, KEGG, Reactome, COG/KOG, MSigDB, STRING) are fetched for you.
@@ -94,21 +95,22 @@ already set up. Each one uses a small cut of published data:
 ## Install
 
 Download the latest installer from
-[Releases](https://github.com/yjzhng/OmicExplorer/releases/latest):
+[Releases](https://github.com/yjzhng/ProteomeFlow/releases/latest):
 
 | Platform                      | File                                                  |
 | ----------------------------- | ----------------------------------------------------- |
-| macOS, Apple silicon or Intel | `.dmg`: open it and drag OmicExplorer to Applications |
+| macOS, Apple silicon or Intel | `.dmg`: open it and drag ProteomeFlow to Applications |
 | Windows                       | `.exe` installer                                      |
+| Linux (x86-64)                | `.AppImage`: make it executable and run it             |
 
-Updates install from **Settings → About → Updates**.
+Use **Settings → About → Updates** to install updates on macOS and Windows. On Linux, download the new AppImage from Releases.
 
 The app isn't signed with an Apple Developer ID, so macOS blocks the first launch:
 
 - **macOS 15 or newer**: open the app, then **System Settings → Privacy & Security → Open Anyway**.
 - **macOS 14 or older**: right-click the app → **Open** → **Open**.
 
-Or run `xattr -dr com.apple.quarantine /Applications/OmicExplorer.app` once.
+Or run `xattr -dr com.apple.quarantine /Applications/ProteomeFlow.app` once.
 
 ### Build from source instead
 
@@ -117,14 +119,14 @@ prompt. Run the same command again to update.
 
 ```sh
 # macOS (installs to /Applications)
-git clone https://github.com/yjzhng/OmicExplorer.git ~/OmicExplorer
-cd ~/OmicExplorer && ./scripts/install-from-source.sh
+git clone https://github.com/yjzhng/ProteomeFlow.git ~/ProteomeFlow
+cd ~/ProteomeFlow && ./scripts/install-from-source.sh
 ```
 
 ```powershell
 # Windows, in PowerShell (installs for the current user)
-git clone https://github.com/yjzhng/OmicExplorer.git $HOME\OmicExplorer
-cd $HOME\OmicExplorer; powershell -ExecutionPolicy Bypass -File scripts\install-from-source.ps1
+git clone https://github.com/yjzhng/ProteomeFlow.git $HOME\ProteomeFlow
+cd $HOME\ProteomeFlow; powershell -ExecutionPolicy Bypass -File scripts\install-from-source.ps1
 ```
 
 ## Getting started
@@ -162,13 +164,13 @@ npm run typecheck    # TypeScript
 npm run package      # build the installer into dist/
 ```
 
-On macOS you can also double-click `OmicExplorer Dev.app`, which runs `npm run dev`.
+On macOS you can also double-click `ProteomeFlow Dev.app`, which runs `npm run dev`.
 
 - **Code layout**: each step and plot is a module under
   [`src/renderer/src/nodes/`](src/renderer/src/nodes/README.md). The analysis engine is in
   `src/renderer/src/engine/` and runs in a Web Worker.
-- **Releases**: pushing a version tag builds the macOS and Windows installers on GitHub Actions
-  and attaches them to a release. Notes live in [`releases/`](releases/).
+- **Releases**: pushing a version tag builds and publishes the macOS, Windows, and Linux
+  downloads through GitHub Actions. See the [release workflow](releases/workflow.md).
 - **App identity**: the name, bundle id and build output all come from `package.json`
   (`name`, `productName`, `appConfig`).
 
@@ -186,6 +188,48 @@ paste into a bug report.
 [umap-js](https://github.com/PAIR-code/umap-js) · [ELK](https://eclipse.dev/elk/) ·
 [PapaParse](https://www.papaparse.com) ·
 [Zustand](https://github.com/pmndrs/zustand) · [Vite](https://vitejs.dev)
+
+## Statistical methods and references
+
+ProteomeFlow’s analysis engine implements the methods below in TypeScript, except where a
+library is noted. It does not require R or Python at runtime.
+
+- [limma (Bioconductor)](https://bioconductor.org/packages/limma/) — reference for empirical Bayes
+  variance moderation in moderated ANOVA and in the spline detector for curves and response
+  surfaces, and for additive batch-effect removal (`removeBatchEffect`). The descriptive
+  curve fit is a separate step and does not change significance calls.
+- [CurveCurator](https://github.com/kusterlab/curve_curator) — reference for the curve-fit
+  four-parameter logistic model, relevance score, and target–decoy false discovery rate
+  estimation. ProteomeFlow uses bounded Levenberg–Marquardt least squares for refinement.
+- [omicViz](https://github.com/yjzhng/omicViz) — reference implementation used to check numerical
+  agreement for selected direct and vehicle-normalized comparisons.
+- [Perseus](https://www.nature.com/articles/nmeth.3901) — reference for downshifted-normal missing
+  value imputation, optional width adjustment, and defaults for SAM.
+- [Significance Analysis of Microarrays (SAM)](https://doi.org/10.1073/pnas.091062498) — reference
+  for the modified test statistic and permutation-based FDR used in comparisons.
+- [Benjamini–Hochberg](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) — false discovery rate
+  adjustment used in comparisons and enrichment.
+- [Storey’s π₀ estimator](https://doi.org/10.1111/1467-9868.00346) — estimates the proportion of
+  null hypotheses used to scale adjusted p-values in applicable spline detection runs.
+- [Gene Set Enrichment Analysis (GSEA)](https://www.gsea-msigdb.org/gsea/index.jsp) — reference for
+  the ranked running-sum score and permutation-normalized enrichment.
+- [Fisher’s exact test](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.fisher_exact.html)
+  — the one-sided hypergeometric tail used for over-representation analysis.
+- **Principal component analysis (PCA)** — computed with an in-app Jacobi eigensolver for
+  sample scores, feature loadings, and explained variance.
+- [t-SNE (van der Maaten and Hinton)](https://jmlr.org/papers/v9/vandermaaten08a.html) — exact
+  t-SNE for sample embeddings; [umap-js](https://github.com/PAIR-code/umap-js) supplies UMAP.
+- [Müllner’s hierarchical clustering algorithms](https://arxiv.org/abs/1109.2378) and
+  [SciPy linkage](https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html)
+  — references for nearest-neighbor-chain clustering and the linkage definitions used for heatmaps.
+  Complete linkage is also the default in [pheatmap](https://github.com/raivokolde/pheatmap).
+
+## Historical versions
+
+ProteomeFlow continues [OmicExplorer](https://github.com/yjzhng/OmicExplorer) and starts its
+own release series at `v1.0.0`. Earlier installers are available in the
+[OmicExplorer release archive](https://github.com/yjzhng/OmicExplorer/releases), and the
+[historical release notes](releases/omicexplorer/) are preserved in this repository.
 
 ## License
 

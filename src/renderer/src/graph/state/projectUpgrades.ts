@@ -6,7 +6,7 @@ import type { Getter, Setter } from '../store'
 /** Whether each of these recent files saved before the last upgrade is changed by it — read in
  *  full, off the UI thread (upgradeCheck.worker), one at a time, into recentUpgrades. The answer is
  *  kept per file and the release that saved it (localStorage), so a file is read once. */
-export const UPGRADE_CHECK_KEY = 'omicexplorer-upgrade-check'
+export const UPGRADE_CHECK_KEY = 'proteomeflow-upgrade-check'
 export let upgradeWorker: Worker | null = null
 export let upgradeSeq = 0
 export async function checkUpgrades(

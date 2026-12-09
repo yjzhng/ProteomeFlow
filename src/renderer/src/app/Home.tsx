@@ -193,7 +193,7 @@ export function ProjectVersionTag({ path }: { path: string | null }): ReactNode 
   const standing = projectStanding(h, APP_VERSION, upgrades)
   const color = standing === 'older' ? '#e2b93b' : standing === 'newer' ? UI.err : UI.textMuted
   const title = [
-    h.savedBy ? `Last saved by OmicExplorer ${h.savedBy}` : 'Saved before OmicExplorer 0.3.5',
+    h.savedBy ? `Last saved by ProteomeFlow ${h.savedBy}` : 'Saved before ProteomeFlow 0.3.5',
     `Created with ${h.createdWith ?? 'an unrecorded version (before 0.3.7)'}`,
     `File format ${h.format ?? '?'}`,
     standing === 'older'

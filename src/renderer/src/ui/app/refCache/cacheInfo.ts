@@ -36,7 +36,7 @@ export function versionStatus(have: string, live: string | null): StatusInfo {
 }
 
 /** Which sections are folded, remembered across visits to Settings. */
-export const FOLD_KEY = 'omicexplorer-annotation-folds'
+export const FOLD_KEY = 'proteomeflow-annotation-folds'
 export function loadFolded(): Set<string> {
   try {
     const v = JSON.parse(localStorage.getItem(FOLD_KEY) ?? '[]') as unknown

@@ -6,11 +6,13 @@ folder.
 
 ## 1. Version
 
-- Set `"version"` in `package.json` to the new release (e.g. `0.3.7`). This is the version the
-  app reports, writes into every project it saves (`appVersion`, and `createdWith` for a new
-  project), and compares project files against.
-- Keep the package version in `package-lock.json` in sync.
-- Set `version` and `date-released` in `CITATION.cff` to match (a test checks the version).
+- Start with a beta (e.g. `1.1.0-beta.1`); increment the suffix for each new beta.
+- Choose an RC (e.g. `1.1.0-rc.1`) when features are frozen and ready for final verification.
+- Use the unsuffixed version (e.g. `1.1.0`) when ready to publish the stable release.
+
+Set the version in `package.json` and `package-lock.json` together, for example with
+`npm version 1.1.0-beta.1 --no-git-tag-version`. Update `CITATION.cff` to match and set the
+release date once known. No local packaging or publishing step is needed.
 
 ## 2. Project file compatibility
 
@@ -37,7 +39,7 @@ Then check it in the built app:
 
 - A project saved by the previous release shows an amber version tag on the home page, opens
   correctly, and turns grey after **Fix** (its old file kept beside it as
-  `<name>.v<old>.omicexplorer.bak`).
+  `<name>.v<old>.proteomeflow.bak`).
 - A project saved by this release shows a grey tag and no Fix.
 
 If nothing in the file changed, there's nothing to add. Files saved by the previous release
@@ -64,7 +66,9 @@ stay grey.
 
 - The maintainer tags `v<version>` on the reviewed commit and pushes the tag.
 - `.github/workflows/release.yml` then creates (or updates) the GitHub release from the notes
-  and builds and attaches the installers: macOS arm64 + x64 `.dmg`, Windows x64 `.exe`.
+  and builds and attaches the installers: macOS arm64 + x64 `.dmg`, Windows x64 `.exe`, and Linux
+  x64 `.AppImage`. Beta and RC tags are marked as prereleases; the in-app updater checks stable
+  releases only.
 - To build an existing tag again, run the _Release build_ workflow by hand with that tag.
   The release page is rewritten from the repo's notes each time, so edits made on GitHub are
   overwritten.

@@ -1,10 +1,11 @@
-/** A project (`.omicexplorer`) — the whole saved session. Structure:
+/** A project (`.proteomeflow`) — the whole saved session. Structure:
  *
  *    Project  →  Folders  →  Workflows
  *
  *  A folder is a filesystem directory (holding input/output/data) scanned for
  *  inputs; each folder owns its own workflows. Opening a project restores the
  *  session exactly (embedded results and all). */
+import { isNewerRelease } from '../../../../shared/releaseVersion'
 import type { GeneSet, NodeResult } from '../types'
 import { dirOf, relativeTo, resolveFrom } from './relPath'
 import { compactResults } from '../results/compactResults'
@@ -218,15 +219,7 @@ function sameContent(a: unknown, b: unknown, top = true): boolean {
 }
 
 /** Whether dotted version `a` is newer than `b` ("0.4.0" > "0.3.10"). */
-export function isNewerVersion(a: string, b: string): boolean {
-  const pa = a.split('.').map((n) => parseInt(n, 10) || 0)
-  const pb = b.split('.').map((n) => parseInt(n, 10) || 0)
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const d = (pa[i] || 0) - (pb[i] || 0)
-    if (d !== 0) return d > 0
-  }
-  return false
-}
+export const isNewerVersion = isNewerRelease
 
 /** Counter-based ids (no Math.random — deterministic and test-stable). The counter is shared
  *  across folder and workflow ids, so it stays globally unique within a session. */

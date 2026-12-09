@@ -181,11 +181,11 @@ const api = {
     scope?: WorkflowScope
   ): Promise<void> => ipcRenderer.invoke('wf:writeInput', dir, name, content, scope),
 
-  // ── projects (.omicexplorer) ─────────────────────────────────────────────────
+  // ── projects (.proteomeflow) ─────────────────────────────────────────────────
   /** Open a project via native picker; returns its path + JSON text (null if cancelled). */
   openProject: (): Promise<{ path: string; content: string } | null> =>
     ipcRenderer.invoke('proj:open'),
-  /** Open a template (.omicexplorer-template) via native picker; its path + text (null if
+  /** Open a template (.proteomeflow-template) via native picker; its path + text (null if
    *  cancelled). */
   openTemplate: (): Promise<{ path: string; content: string } | null> =>
     ipcRenderer.invoke('tpl:open'),
@@ -210,7 +210,7 @@ const api = {
    *  `{ park }` piece is that parked workflow's results, copied in from its park file. */
   saveProject: (path: string, content: string | Array<string | { park: string }>): Promise<void> =>
     ipcRenderer.invoke('proj:save', path, content),
-  /** Native save-as dialog; returns the chosen .omicexplorer path (null if cancelled). */
+  /** Native save-as dialog; returns the chosen .proteomeflow path (null if cancelled). */
   pickProjectSavePath: (suggestedName?: string): Promise<string | null> =>
     ipcRenderer.invoke('proj:pickSavePath', suggestedName),
   /** Pick a data folder (null if cancelled). */

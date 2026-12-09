@@ -2,9 +2,10 @@
  *  folder trees that picture the same folders (the User Guide's, the Manual data input window's)
  *  so a file looks the same wherever it's shown. */
 import type { ReactNode } from 'react'
+import { PROJECT_EXTENSIONS } from '../../../../shared/projectExtensions'
 
 /** What a file holds, by its extension: a table (data / results), a plot (exported figure), an
- *  OmicExplorer project, or anything else. */
+ *  ProteomeFlow project, or anything else. */
 const TABLE_EXT = new Set(['csv', 'tsv', 'txt', 'xlsx', 'xls'])
 const PLOT_EXT = new Set(['png', 'pdf', 'svg', 'jpg', 'jpeg', 'tif', 'tiff'])
 /** Their icons' colours: green for tables, orange for plots, purple for a project (readable on
@@ -35,9 +36,9 @@ export function FileIcon({ name, size = 20 }: { name: string; size?: number }): 
   const ext = name.includes('.') ? name.slice(name.lastIndexOf('.') + 1).toLowerCase() : ''
   // A project is just a globe (the app's own mark), no page. The rest are the page with a mark,
   // as plain as it gets: a table two lines, a plot two bars.
-  if (ext === 'omicexplorer')
+  if (PROJECT_EXTENSIONS.includes(ext))
     return (
-      <span style={{ display: 'inline-flex', color: PROJECT_COLOR }} title="OmicExplorer project">
+      <span style={{ display: 'inline-flex', color: PROJECT_COLOR }} title="ProteomeFlow project">
         <svg {...ICON} {...dim}>
           <circle cx="12" cy="12" r="8.5" />
           <path d="M3.5 12h17" />

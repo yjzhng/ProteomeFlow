@@ -238,7 +238,7 @@ export interface GraphState {
   upstreamIds: (id: string) => string[]
   nodeKind: (id: string) => NodeKind | undefined
 
-  // ── project (.omicexplorer) → folders → workflows ────────────────────────
+  // ── project (.proteomeflow) → folders → workflows ────────────────────────
   projectPath: string | null
   projectName: string
   /** the app version the open project was created with (saved as its `createdWith`); null for a

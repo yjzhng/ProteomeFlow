@@ -17,28 +17,42 @@ Desktop app for exploring proteomics and other omic data: build an analysis as a
 <summary><b>Install — macOS</b></summary>
 
 1. Download the dmg for your Mac:
-   - **Apple Silicon** (M1/M2/M3/M4): **OmicExplorer-{{VERSION}}-arm64.dmg**
-   - **Intel**: **OmicExplorer-{{VERSION}}-x64.dmg**
-2. Open it and drag **OmicExplorer** to Applications.
+   - **Apple Silicon** (M1/M2/M3/M4): **ProteomeFlow-{{VERSION}}-arm64.dmg**
+   - **Intel**: **ProteomeFlow-{{VERSION}}-x64.dmg**
+2. Open it and drag **ProteomeFlow** to Applications.
 3. First launch (ad-hoc signed, not notarized):
-   - **macOS 15 (Sequoia) or newer:** double-click OmicExplorer → a "not opened" alert → **System Settings → Privacy & Security** → **Open Anyway**.
-   - **macOS 14 or older:** **right-click** OmicExplorer → **Open** → **Open**.
+   - **macOS 15 (Sequoia) or newer:** double-click ProteomeFlow → a "not opened" alert → **System Settings → Privacy & Security** → **Open Anyway**.
+   - **macOS 14 or older:** **right-click** ProteomeFlow → **Open** → **Open**.
 
-Terminal alternative: `xattr -dr com.apple.quarantine /Applications/OmicExplorer.app`
+Terminal alternative: `xattr -dr com.apple.quarantine /Applications/ProteomeFlow.app`
 
-Later versions install from the app: **Settings → About → Updates → Update now** (with OmicExplorer in Applications).
+Later versions install from the app: **Settings → About → Updates → Update now** (with ProteomeFlow in Applications).
 
 </details>
 
 <details>
 <summary><b>Install — Windows</b></summary>
 
-1. Download **OmicExplorer-{{VERSION}}-x64.exe** and run it (installs per-user; no admin needed).
+1. Download **ProteomeFlow-{{VERSION}}-x64.exe** and run it (installs per-user; no admin needed).
 2. First launch may be blocked by Windows security, if so: 
    - **SmartScreen** may warn "Windows protected your PC" → click **More info** → **Run anyway**.
    - Alternatively, if the file itself is blocked: **right-click** the .exe installer → Under **Properties** tab → check **Unblock** at the bottom → **OK** then run.
 
 Later versions install from the app: **Settings → About → Updates → Update now**.
+
+</details>
+
+<details>
+<summary><b>Run — Linux (x86-64)</b></summary>
+
+Download **ProteomeFlow-{{VERSION}}-x64.AppImage**, make it executable, and run it:
+
+```sh
+chmod +x ProteomeFlow-{{VERSION}}-x64.AppImage
+./ProteomeFlow-{{VERSION}}-x64.AppImage
+```
+
+To update on Linux, download the newer AppImage.
 
 </details>
 
@@ -74,16 +88,16 @@ Don't have them? Install once, then open a new terminal (check with `git --versi
 **macOS** (installs to /Applications):
 
 ```sh
-git clone https://github.com/yjzhng/OmicExplorer.git ~/OmicExplorer
-cd ~/OmicExplorer
+git clone https://github.com/yjzhng/ProteomeFlow.git ~/ProteomeFlow
+cd ~/ProteomeFlow
 ./scripts/install-from-source.sh
 ```
 
 **Windows** (in PowerShell; installs per user, with a Start menu shortcut):
 
 ```powershell
-git clone https://github.com/yjzhng/OmicExplorer.git $HOME\OmicExplorer
-cd $HOME\OmicExplorer
+git clone https://github.com/yjzhng/ProteomeFlow.git $HOME\ProteomeFlow
+cd $HOME\ProteomeFlow
 powershell -ExecutionPolicy Bypass -File scripts\install-from-source.ps1
 ```
 
@@ -94,14 +108,14 @@ The install script pulls the latest version and rebuilds. Run it again:
 **macOS**:
 
 ```sh
-cd ~/OmicExplorer
+cd ~/ProteomeFlow
 ./scripts/install-from-source.sh
 ```
 
 **Windows** (PowerShell):
 
 ```powershell
-cd $HOME\OmicExplorer
+cd $HOME\ProteomeFlow
 powershell -ExecutionPolicy Bypass -File scripts\install-from-source.ps1
 ```
 
@@ -109,7 +123,7 @@ powershell -ExecutionPolicy Bypass -File scripts\install-from-source.ps1
 
 ## Cite this software
 
-If OmicExplorer helps your work, please cite:
+If ProteomeFlow helps your work, please cite:
 
 ```text
 {{CITATION}}

@@ -166,7 +166,7 @@ const day = (iso: string | undefined): string => (iso ? iso.slice(0, 10) : '')
 
 /** When and how a step's settings stand, in words. */
 function statusText(s: MethodsStep): string {
-  const ran = `run ${day(s.ranAt)}${s.app ? ` with OmicExplorer ${s.app}` : ''}`
+  const ran = `run ${day(s.ranAt)}${s.app ? ` with ProteomeFlow ${s.app}` : ''}`
   switch (s.status) {
     case 'run':
       return s.ranAt ? ran : 'applied as set (no run of its own)'
@@ -197,7 +197,7 @@ export function methodsSheet(
   const line = (at: number, label: string, value: string): void =>
     add(at, [label, ...Array<string>(VALUE - at - 1).fill(''), value])
   line(WORKFLOW, 'Project', head.project)
-  line(WORKFLOW, 'Exported with', `OmicExplorer ${head.app ?? ''}`.trim())
+  line(WORKFLOW, 'Exported with', `ProteomeFlow ${head.app ?? ''}`.trim())
   line(WORKFLOW, 'Exported on', day(m.written))
   if (!m.steps.length) add(WORKFLOW, ['No steps compute anything yet.'], 'italic')
 

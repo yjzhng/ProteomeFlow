@@ -621,6 +621,10 @@ describe('project format version', () => {
     expect(isNewerVersion('0.4.0', '0.3.5')).toBe(true)
     expect(isNewerVersion('0.3.5', '0.3.5')).toBe(false)
     expect(isNewerVersion('0.3.4', '0.3.5')).toBe(false)
+    expect(isNewerVersion('1.1.0-beta.10', '1.1.0-beta.2')).toBe(true)
+    expect(isNewerVersion('1.1.0-rc.1', '1.1.0-beta.10')).toBe(true)
+    expect(isNewerVersion('1.1.0', '1.1.0-rc.1')).toBe(true)
+    expect(isNewerVersion('1.1.0-rc.1', '1.1.0')).toBe(false)
   })
 })
 

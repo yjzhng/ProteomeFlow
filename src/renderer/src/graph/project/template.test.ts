@@ -278,12 +278,12 @@ describe('relative folder paths', () => {
   it('are written at save and survive the round trip', () => {
     const p = project()
     p.folders[0].rel = undefined
-    const folders = withRelPaths(p.folders, '/Users/a/study/Study.omicexplorer')
+    const folders = withRelPaths(p.folders, '/Users/a/study/Study.proteomeflow')
     expect(folders[0].rel).toBe('exp1')
     const back = deserializeProject(serializeProject({ ...p, folders }))
     expect(back.folders[0].rel).toBe('exp1')
     // a folder with no relative path drops a stale one
-    expect(withRelPaths(folders, 'C:\\proj\\P.omicexplorer')[0].rel).toBeUndefined()
+    expect(withRelPaths(folders, 'C:\\proj\\P.proteomeflow')[0].rel).toBeUndefined()
   })
 
   it('find a copied project’s folders; the relative path wins when it exists', async () => {
@@ -292,7 +292,7 @@ describe('relative folder paths', () => {
     // copied to another machine: only the relative location exists
     let r = await relocateFolders(
       p.folders,
-      '/Users/b/study/Study.omicexplorer',
+      '/Users/b/study/Study.proteomeflow',
       exists(['/Users/b/study/exp1'])
     )
     expect(r.folders[0].path).toBe('/Users/b/study/exp1')
@@ -300,14 +300,14 @@ describe('relative folder paths', () => {
     // a copy on the same machine: both exist — the copy's own folder, not the original's
     r = await relocateFolders(
       p.folders,
-      '/Users/a/copy/Study.omicexplorer',
+      '/Users/a/copy/Study.proteomeflow',
       exists(['/Users/a/study/exp1', '/Users/a/copy/exp1'])
     )
     expect(r.folders[0].path).toBe('/Users/a/copy/exp1')
     // only the project file moved: the full path is kept
     r = await relocateFolders(
       p.folders,
-      '/Users/a/Desktop/Study.omicexplorer',
+      '/Users/a/Desktop/Study.proteomeflow',
       exists(['/Users/a/study/exp1'])
     )
     expect(r.folders[0].path).toBe('/Users/a/study/exp1')

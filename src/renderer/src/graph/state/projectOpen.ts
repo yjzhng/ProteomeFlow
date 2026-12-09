@@ -1,6 +1,7 @@
 /** The project slice's open part: the home page and back, the discard prompt, starting a new project
  *  and opening one from disk (migrated, its parked results unpacked, its last view restored). */
 import { reportError } from '../../shared/diagnostics'
+import { PROJECT_SUFFIX } from '../../../../shared/projectExtensions'
 import { useAppView } from '../../ui/app/useAppView'
 import { loadLastView } from '../project/lastView'
 import {
@@ -28,7 +29,7 @@ export function projectOpenSlice(
   'initProject' | 'goHome' | 'resumeProject' | 'confirmDiscard' | 'newProject' | 'openProject'
 > {
   return {
-    // ── project (.omicexplorer) → folders → workflows ────────────────────────
+    // ── project (.proteomeflow) → folders → workflows ────────────────────────
     initProject: () => {
       // Show the home page on launch; a project is created/opened from there.
       set({ recentProjects: loadRecents(), projectOpen: false })
@@ -123,9 +124,9 @@ export function projectOpenSlice(
           proj.folders = (await relocateFolders(proj.folders, p, isDir)).folders
         }
         // The project's display name follows its filename (like Save As), so renaming the
-        // `.omicexplorer` file renames the project; fall back to the embedded name if the
+        // `.proteomeflow` file renames the project; fall back to the embedded name if the
         // path is somehow missing.
-        const nameFromPath = p ? (p.split(/[/\\]/).pop() ?? '').replace(/\.omicexplorer$/i, '') : ''
+        const nameFromPath = p ? (p.split(/[/\\]/).pop() ?? '').replace(PROJECT_SUFFIX, '') : ''
         const projectName = nameFromPath || proj.name
         // Drop dangling path-less placeholder folders once at least one real (path-having) folder
         // exists — these are leftovers from a project's initial empty folder and only clutter the

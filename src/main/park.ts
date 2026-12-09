@@ -9,7 +9,7 @@ import { join } from 'node:path'
 
 import { app, ipcMain } from 'electron'
 
-const PREFIX = 'omicexplorer-park-'
+const PREFIX = 'proteomeflow-park-'
 const dir = join(tmpdir(), `${PREFIX}${process.pid}`)
 
 /** Whether a process is still running (EPERM: it is, just not ours to signal). */

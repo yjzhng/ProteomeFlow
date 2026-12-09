@@ -13,7 +13,7 @@
  * refuses an update whose signature doesn't match the running app's, which an ad-hoc one never
  * does. So, by platform:
  *   • macOS — the release's .dmg for this arch is mounted and its app copied next to the installed
- *     one (`.OmicExplorer-update.app`, same folder so the swap is a rename); on the restart, at
+ *     one (`.ProteomeFlow-update.app`, same folder so the swap is a rename); on the restart, at
  *     will-quit, the installed bundle is moved aside, the new one renamed in, and the app relaunched.
  *     The old bundle is removed on the next launch. Not run from the disk image or translocated.
  *     In a folder this account can't write (/Applications, for a standard user on a managed Mac),
@@ -40,9 +40,10 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { app, BrowserWindow, dialog, ipcMain, net } from 'electron'
 import pkg from '../../package.json'
+import { isNewerRelease } from '../shared/releaseVersion'
 
 const run = promisify(execFile)
-const REPO = 'yjzhng/OmicExplorer'
+const REPO = 'yjzhng/ProteomeFlow'
 const NAME = pkg.productName
 
 export type UpdatePhase = 'idle' | 'downloading' | 'ready' | 'error'
@@ -106,22 +107,6 @@ function adminFolder(): string | undefined {
   }
 }
 
-/** Compare dotted versions numerically (as the renderer's useUpdateCheck does). */
-function isNewer(a: string, b: string): boolean {
-  const pa = a
-    .replace(/^v/, '')
-    .split('.')
-    .map((n) => parseInt(n, 10) || 0)
-  const pb = b
-    .replace(/^v/, '')
-    .split('.')
-    .map((n) => parseInt(n, 10) || 0)
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const d = (pa[i] || 0) - (pb[i] || 0)
-    if (d !== 0) return d > 0
-  }
-  return false
-}
 
 /** The newest release (github.com's /releases/latest redirects to its tag page): its tag and
  *  version, and that page. */
@@ -185,8 +170,8 @@ async function download(): Promise<void> {
   if (why) throw new Error(why)
   setState({ phase: 'downloading' })
   const { tag, version } = await latestRelease()
-  if (!isNewer(version, app.getVersion()))
-    throw new Error(`v${app.getVersion()} is already the latest.`)
+  if (!isNewerRelease(version, pkg.version))
+    throw new Error(`v${pkg.version} is already the latest.`)
   if (staged?.version === version) return setState({ phase: 'ready', version })
   const name = assetName(version)
 

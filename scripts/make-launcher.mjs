@@ -66,7 +66,7 @@ writeFileSync(
   <key>CFBundleDisplayName</key><string>${name}</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-  <key>CFBundleShortVersionString</key><string>${pkg.version || '0.0.1'}</string>
+  <key>CFBundleShortVersionString</key><string>${(pkg.version || '0.0.1').split('-')[0]}</string>
   <key>CFBundleVersion</key><string>1</string>
   <key>LSMinimumSystemVersion</key><string>10.15</string>
   <key>NSHighResolutionCapable</key><true/>

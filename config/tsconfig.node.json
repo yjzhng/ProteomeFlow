@@ -14,6 +14,7 @@
   },
   "include": [
     "../src/main/**/*",
+    "../src/shared/**/*",
     "../src/preload/**/*",
     "../electron.vite.config.ts",
     "../config/citation.ts",

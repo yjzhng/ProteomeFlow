@@ -54,6 +54,7 @@ module.exports = {
   // Guarantee a valid ad-hoc signature on unsigned macOS builds (see adhocSealMac).
   afterPack: adhocSealMac,
   mac: {
+    bundleShortVersion: pkg.version.split('-')[0],
     // dmg = first-install download; zip = what Squirrel.Mac pulls for auto-update
     // (electron-updater emits latest-mac.yml only when a zip target exists).
     target: ['dmg', 'zip'],
@@ -62,16 +63,18 @@ module.exports = {
     gatekeeperAssess: false,
     notarize // true only when APPLE_* creds are set
   },
-  // Double-click / Open With on a project opens it in OmicExplorer (main/index.ts, open-file); on
+  // Double-click / Open With on a project opens it in ProteomeFlow (main/index.ts, open-file); on
   // a template, starts a new project from it.
   fileAssociations: [
-    { ext: 'omicexplorer', name: 'OmicExplorer project', role: 'Editor' },
-    { ext: 'omicexplorer-template', name: 'OmicExplorer template', role: 'Editor' }
+    { ext: pkg.name, name: 'ProteomeFlow project', role: 'Editor' },
+    { ext: pkg.name + '-template', name: 'ProteomeFlow template', role: 'Editor' },
+    { ext: 'omicexplorer', name: 'OmicExplorer project (legacy)', role: 'Editor' },
+    { ext: 'omicexplorer-template', name: 'OmicExplorer template (legacy)', role: 'Editor' }
   ],
   win: { target: 'nsis' }, // signs automatically when CSC_LINK / CSC_KEY_PASSWORD are set
   // Consistent, arch-tagged filenames across artifacts:
-  //   OmicExplorer-<version>-<arch>.{dmg,exe}
-  // Defaults otherwise drop the arch on x64 dmgs and use "OmicExplorer Setup
+  //   ProteomeFlow-<version>-<arch>.{dmg,exe}
+  // Defaults otherwise drop the arch on x64 dmgs and use "ProteomeFlow Setup
   // <version>.exe" (spaces, no arch) for the installer.
   dmg: { artifactName: '${productName}-${version}-${arch}.${ext}' },
   nsis: {
@@ -81,6 +84,6 @@ module.exports = {
     installerIcon: 'installerIcon.ico',
     uninstallerIcon: 'uninstallerIcon.ico'
   },
-  linux: { target: 'AppImage' },
+  linux: { target: 'AppImage', artifactName: '${productName}-${version}-${arch}.${ext}' },
   ...(publish ? { publish } : {})
 }

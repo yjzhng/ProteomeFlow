@@ -17,6 +17,7 @@ import { registerStringNet } from './string-net'
 import { registerPark } from './park'
 import { registerRefCache } from './ref-cache'
 import { registerLogging } from './logging'
+import { PROJECT_OR_TEMPLATE_SUFFIX } from '../shared/projectExtensions'
 import pkg from '../../package.json'
 
 // Derive the app name from package.json's productName. Without this, dev (which runs
@@ -74,7 +75,7 @@ function openDefaultWindow(project?: string): void {
 /** The project and template files among launch arguments (Windows / Linux pass a double-clicked
  *  file so). */
 const projectArgs = (argv: string[]): string[] =>
-  argv.slice(1).filter((a) => /\.omicexplorer(-template)?$/i.test(a) && existsSync(a))
+  argv.slice(1).filter((a) => PROJECT_OR_TEMPLATE_SUFFIX.test(a) && existsSync(a))
 
 /** Projects macOS asked to open before the app was ready (the double-click that launched it). */
 const queuedProjects: string[] = []

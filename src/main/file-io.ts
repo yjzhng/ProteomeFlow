@@ -21,6 +21,12 @@ import { dialog, ipcMain, shell } from 'electron'
 import { registerDataLayout } from './data-layout'
 import { buildCsv, readXlsx } from './xlsx'
 import { parkFileOf } from './park'
+import {
+  PROJECT_EXT,
+  PROJECT_EXTENSIONS,
+  PROJECT_SUFFIX,
+  TEMPLATE_EXTENSIONS
+} from '../shared/projectExtensions'
 
 const gunzipAsync = promisify(gunzip)
 
@@ -61,10 +67,11 @@ export async function readProjectHead(path: string, chars = 1500): Promise<strin
 }
 
 /** A free name beside `path` for a copy of the file as saved by app `version`:
- *  `<name>.omicexplorer` → `<name>.v0.3.4.omicexplorer.bak` (then `… (2).bak`, …). */
+ *  `<name>.proteomeflow` → `<name>.v0.3.4.proteomeflow.bak` (then `… (2).bak`, …). */
 async function backupPathFor(path: string, version: string): Promise<string> {
   const safe = version.replace(/[^0-9A-Za-z._-]+/g, '') || 'unknown'
-  const base = `${path.replace(/\.omicexplorer$/i, '')}.v${safe}.omicexplorer`
+  const suffix = path.match(PROJECT_SUFFIX)?.[0] ?? `.${PROJECT_EXT}`
+  const base = `${path.replace(PROJECT_SUFFIX, '')}.v${safe}${suffix}`
   for (let i = 1; ; i++) {
     const p = i === 1 ? `${base}.bak` : `${base} (${i}).bak`
     try {
@@ -252,7 +259,7 @@ export function registerFileIo(): void {
     }
   )
 
-  // ── projects (.omicexplorer) ─────────────────────────────────────────────────
+  // ── projects (.proteomeflow) ─────────────────────────────────────────────────
   // A project bundles the whole session (workflows + configs + layouts + results)
   // and points at a data folder scanned for input files.
   ipcMain.handle('proj:open', async (): Promise<{ path: string; content: string } | null> => {
@@ -260,7 +267,7 @@ export function registerFileIo(): void {
       title: 'Open project',
       properties: ['openFile'],
       filters: [
-        { name: 'OmicExplorer project', extensions: ['omicexplorer'] },
+        { name: 'Project files', extensions: PROJECT_EXTENSIONS },
         { name: 'All Files', extensions: ['*'] }
       ]
     })
@@ -275,7 +282,7 @@ export function registerFileIo(): void {
       title: 'New project from template',
       properties: ['openFile'],
       filters: [
-        { name: 'OmicExplorer template', extensions: ['omicexplorer-template'] },
+        { name: 'Project templates', extensions: TEMPLATE_EXTENSIONS },
         { name: 'All Files', extensions: ['*'] }
       ]
     })
@@ -335,17 +342,19 @@ export function registerFileIo(): void {
     }
   )
 
-  /** Native "save as" dialog; returns the chosen path (with .omicexplorer) or null. */
+  /** Native "save as" dialog; returns the chosen path (with .proteomeflow) or null. */
   ipcMain.handle(
     'proj:pickSavePath',
     async (_evt, suggestedName?: string): Promise<string | null> => {
       const res = await dialog.showSaveDialog({
         title: 'Save project as',
-        defaultPath: `${(suggestedName ?? 'untitled').replace(/\.omicexplorer$/i, '')}.omicexplorer`,
-        filters: [{ name: 'OmicExplorer project', extensions: ['omicexplorer'] }]
+        defaultPath: `${(suggestedName ?? 'untitled').replace(PROJECT_SUFFIX, '')}.${PROJECT_EXT}`,
+        filters: [{ name: 'ProteomeFlow project', extensions: [PROJECT_EXT] }]
       })
       if (res.canceled || !res.filePath) return null
-      return res.filePath.endsWith('.omicexplorer') ? res.filePath : `${res.filePath}.omicexplorer`
+      return res.filePath.toLowerCase().endsWith(`.${PROJECT_EXT}`)
+        ? res.filePath
+        : `${res.filePath}.${PROJECT_EXT}`
     }
   )
 
