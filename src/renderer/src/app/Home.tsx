@@ -65,7 +65,7 @@ export function IconGitHub() {
     </svg>
   )
 }
-export const WEBSITE_URL = 'https://yjzhng.github.io/open-bioware/apps/omicexplorer/'
+export const WEBSITE_URL = 'https://yjzhng.github.io/open-bioware/apps/proteomeflow/'
 /** The app's Website and GitHub buttons (part of the namecard, AppCard). */
 export function AppLinks() {
   return (

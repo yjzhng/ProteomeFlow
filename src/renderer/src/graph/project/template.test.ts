@@ -77,7 +77,7 @@ function doc(): WorkflowDoc {
 
 function project(): ProjectFile {
   return {
-    format: 'omicexplorer-project',
+    format: 'proteomeflow-project',
     version: 3,
     name: 'Study',
     activeFolderId: 'fd-1',
@@ -223,8 +223,13 @@ describe('templates', () => {
 
   it('opens as a new project with folders waiting for data', () => {
     const t = buildTemplate(project(), DEFAULT_TEMPLATE_SECTIONS, 'T')
-    const p = projectFromTemplate(serializeTemplate(t))
-    expect(p.format).toBe('omicexplorer-project')
+    const text = serializeTemplate(t)
+    expect(JSON.parse(text).format).toBe('proteomeflow-template')
+    const p = projectFromTemplate(text)
+    const legacy = projectFromTemplate(text.replace('proteomeflow-template', 'omicexplorer-template'))
+    expect(legacy.format).toBe('proteomeflow-project')
+    expect(legacy.folders).toEqual(p.folders)
+    expect(p.format).toBe('proteomeflow-project')
     expect(p.folders.map((f) => [f.name, f.path])).toEqual([['exp1', '']])
     expect(p.folders[0].workflows[0].doc.nodes).toHaveLength(4)
     expect(() => projectFromTemplate(serializeProject(project()))).toThrow()

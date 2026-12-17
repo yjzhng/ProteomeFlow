@@ -35,14 +35,14 @@ export const DEFAULT_TEMPLATE_SECTIONS: TemplateSections = {
 
 export interface TemplateFile extends Omit<ProjectFile, 'format'> {
   /** Stable wire identifier, independent of the filename extension. */
-  format: 'omicexplorer-template'
+  format: 'proteomeflow-template'
   /** what was kept when it was saved */
   sections: TemplateSections
 }
 
 /** Whether a file's text is a template (read from its start, without parsing it all). */
 export function isTemplateText(text: string): boolean {
-  return /"format"\s*:\s*"omicexplorer-template"/.test(text.slice(0, 200))
+  return /"format"\s*:\s*"(?:proteomeflow|omicexplorer)-template"/.test(text.slice(0, 200))
 }
 
 /** The import spec as a template keeps it: no columns (so the wizard reads the new matrix's own
@@ -121,7 +121,7 @@ export function buildTemplate(
   name: string
 ): TemplateFile {
   return {
-    format: 'omicexplorer-template',
+    format: 'proteomeflow-template',
     version: PROJECT_VERSION,
     ...(p.appVersion ? { appVersion: p.appVersion } : null),
     name,
@@ -150,7 +150,7 @@ export function serializeTemplate(t: TemplateFile): string {
 /** A new (unsaved) project from a template's text: its folders and workflows, each folder waiting
  *  for a data folder to be picked. Throws when the text isn't a template. */
 export function projectFromTemplate(text: string): ProjectFile {
-  if (!isTemplateText(text)) throw new Error('Not an ProteomeFlow template.')
+  if (!isTemplateText(text)) throw new Error('Not a ProteomeFlow template.')
   const p = deserializeProject(text)
   return { ...p, folders: p.folders.map((f) => ({ ...f, path: '' })), view: 'canvas' }
 }

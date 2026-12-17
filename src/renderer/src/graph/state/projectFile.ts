@@ -77,7 +77,7 @@ export function buildProjectFile(get: Getter): ProjectFile {
   const s = get()
   const av = useAppView.getState()
   return {
-    format: 'omicexplorer-project',
+    format: 'proteomeflow-project',
     version: PROJECT_VERSION,
     // Named when an older app version is asked to open this file (see deserializeProject).
     ...(typeof __APP_VERSION__ === 'string' ? { appVersion: __APP_VERSION__ } : null),

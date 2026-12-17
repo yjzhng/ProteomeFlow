@@ -9,10 +9,10 @@ authors:
   - given-names: Yujia
     family-names: Zhang
     affiliation: The Francis Crick Institute
-version: 1.0.0-beta.1
+version: 1.0.0-beta.2
 license: MIT
 repository-code: 'https://github.com/yjzhng/ProteomeFlow'
-url: 'https://yjzhng.github.io/open-bioware/apps/omicexplorer/'
+url: 'https://yjzhng.github.io/open-bioware/apps/proteomeflow/'
 keywords:
   - proteomics
   - omics

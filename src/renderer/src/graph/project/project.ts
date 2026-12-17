@@ -81,7 +81,7 @@ export interface ProjectFolder {
 }
 
 export interface ProjectFile {
-  format: 'omicexplorer-project'
+  format: 'proteomeflow-project'
   /** 1 = flat {dataDir, workflows}; 2 = {folders[]}; 3 = packed results, gzipped (0.3.5).
    *  Bump it when older app versions can't read what's saved. */
   version: number
@@ -543,7 +543,7 @@ export function deserializeProject(
       ? raw.activeFolderId
       : folders[0].id
   return {
-    format: 'omicexplorer-project',
+    format: 'proteomeflow-project',
     version: PROJECT_VERSION,
     ...(typeof raw.createdWith === 'string' && raw.createdWith
       ? { createdWith: raw.createdWith }
@@ -599,7 +599,7 @@ export async function relocateFolders(
 export function newProjectFile(name = 'Untitled project'): ProjectFile {
   const folder = newFolder('', 'Folder 1')
   return {
-    format: 'omicexplorer-project',
+    format: 'proteomeflow-project',
     version: PROJECT_VERSION,
     name,
     folders: [folder],

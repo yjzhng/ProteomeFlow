@@ -41,7 +41,7 @@ function sampleResults(): Record<string, NodeResult> {
 describe('project (folders) serialization', () => {
   it('round-trips folders, their workflows, active ids, and embedded results', () => {
     const proj: ProjectFile = {
-      format: 'omicexplorer-project',
+      format: 'proteomeflow-project',
       version: 2,
       name: 'My study',
       activeFolderId: 'fd-a',
@@ -263,6 +263,15 @@ describe('project (folders) serialization', () => {
     }
     expect(node.config).toEqual({ num: { cell: ['M'] }, match: ['cell'] })
   })
+
+  it.each(['omicexplorer-project', 'proteomeflow-project'])(
+    'opens %s and saves with the ProteomeFlow identifier',
+    (format) => {
+      const input = JSON.stringify({ ...newProjectFile('Example'), format })
+      const saved = JSON.parse(serializeProject(deserializeProject(input)))
+      expect(saved).toMatchObject({ format: 'proteomeflow-project', name: 'Example' })
+    }
+  )
 
   it('newProjectFile starts with one folder + one workflow, no data path', () => {
     const p = newProjectFile('Fresh')
@@ -528,7 +537,7 @@ describe('project format version', () => {
     const doc = emptyWorkflowDoc()
     const file = (config: Record<string, unknown>): string =>
       serializeProject({
-        format: 'omicexplorer-project',
+        format: 'proteomeflow-project',
         version: PROJECT_VERSION,
         name: 'P',
         activeFolderId: 'fd-a',
@@ -643,7 +652,7 @@ describe('serializeProjectChunks', () => {
     }))
     const annot = { P1: { GO_BP: 'a;b' }, P2: { GO_BP: 'c' } }
     const proj = {
-      format: 'omicexplorer-project',
+      format: 'proteomeflow-project',
       version: 2,
       name: 'p',
       folders: [
@@ -712,7 +721,7 @@ describe('parked workflows in a saved project', () => {
     const parkedText = packedResultsChunks(results).join('')
     expect(unpackParked(parkedText)).toEqual(results)
     const proj = {
-      format: 'omicexplorer-project',
+      format: 'proteomeflow-project',
       version: 2,
       name: 'p',
       folders: [
