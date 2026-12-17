@@ -2,13 +2,13 @@
 # GitHub release for the tag:
 #   • macOS  — arm64 + x64 .dmg        (macos-latest)
 #   • Windows — x64 NSIS .exe      (windows-latest)
-# Runs automatically when a v* tag is pushed, or manually (workflow_dispatch)
+# Runs automatically when a stable or beta tag is pushed, or manually (workflow_dispatch)
 # against an existing tag — use the manual run to add Windows to v0.1.0.
 name: Release build
 
 on:
   push:
-    tags: ['v*']
+    tags: ['v[0-9]+.[0-9]+.[0-9]+', 'v[0-9]+.[0-9]+.[0-9]+-beta.[0-9]+']
   workflow_dispatch:
     inputs:
       tag:
@@ -34,6 +34,12 @@ jobs:
   ensure-release:
     runs-on: ubuntu-latest
     steps:
+      - name: Validate stable or beta tag
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$ ]]; then
+            echo "Expected vX.Y.Z or vX.Y.Z-beta.N" >&2
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.TAG }}
@@ -52,7 +58,7 @@ jobs:
             exit 1
           fi
           prerelease=false
-          if [[ "$VERSION" == *-* ]]; then
+          if [[ "$VERSION" == *-beta.* ]]; then
             prerelease=true
           fi
           exists=$(gh release view "$TAG" >/dev/null 2>&1 && echo yes || echo no)

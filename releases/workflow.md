@@ -7,7 +7,6 @@ folder.
 ## 1. Version
 
 - Start with a beta (e.g. `1.1.0-beta.1`); increment the suffix for each new beta.
-- Choose an RC (e.g. `1.1.0-rc.1`) when features are frozen and ready for final verification.
 - Use the unsuffixed version (e.g. `1.1.0`) when ready to publish the stable release.
 
 Set the version in `package.json` and `package-lock.json` together, for example with
@@ -54,7 +53,10 @@ stay grey.
   a collapsible heading.
 - Citation: a `## Cite this software` section is written once, in the notes of the version that
   first has a citation. Later releases reuse the newest one. Until one exists, the cite section
-  is left off.
+  is left off. Use only the paper reference and its DOI here. The app never uses the
+  GitHub software record in `CITATION.cff`. To enable the BibTeX button, place the paper’s
+  `.bib` file beside the notes that introduce it, using the same version stem
+  (e.g. `v1.0.0.bib` alongside `v1.0.0.md`).
 - Without a `v<version>.md`, the tag still ships, with GitHub's notes generated from the commits.
 
 ## 4. Review and commit
@@ -68,8 +70,8 @@ stay grey.
 - The maintainer tags `v<version>` on the reviewed commit and pushes the tag.
 - `.github/workflows/release.yml` then creates (or updates) the GitHub release from the notes
   and builds and attaches the installers: macOS arm64 + x64 `.dmg`, Windows x64 `.exe`, and Linux
-  x64 `.AppImage`. Beta and RC tags are marked as prereleases; the in-app updater checks stable
-  releases only.
+  x64 `.AppImage`. Beta tags are marked as prereleases; Settings → About shows stable and beta
+  releases separately. Users choose which newer version to install.
 - To build an existing tag again, run the _Release build_ workflow by hand with that tag.
   The release page is rewritten from the repo's notes each time, so edits made on GitHub are
   overwritten.

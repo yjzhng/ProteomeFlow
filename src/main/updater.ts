@@ -3,11 +3,12 @@
  * it in place on a restart — Settings › About › Updates (the renderer's useUpdateCheck asks
  * through update:*).
  *
- * The release is found from github.com itself — /releases/latest redirects to the newest tag —
+ * The stable release is found from github.com itself — /releases/latest redirects to the newest tag —
  * and its installer fetched from its fixed download URL, not through the GitHub API: the API
  * allows 60 unsigned requests an hour per IP address, which a whole institute behind one address
- * (the Crick's) uses up, so the check failed there. The API is asked only for the installer's
- * checksum, and the update goes ahead without it when it's refused.
+ * (the Crick's) uses up, so the check failed there.
+ * Beta discovery uses the API independently so a rate limit cannot block stable checks.
+ * Installer checksums are also requested from the API when available.
  *
  * Not electron-updater: the Mac builds are ad-hoc signed (no Developer ID), and Squirrel.Mac
  * refuses an update whose signature doesn't match the running app's, which an ad-hoc one never
@@ -39,8 +40,9 @@ import { mkdir } from 'node:fs/promises'
 import { basename, dirname, join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { app, BrowserWindow, dialog, ipcMain, net } from 'electron'
+import { confirmRelease, newestBeta, parseReleaseRedirect } from './releaseRedirect'
 import pkg from '../../package.json'
-import { isNewerRelease } from '../shared/releaseVersion'
+import { isNewerRelease, type ChannelResult } from '../shared/releaseVersion'
 
 const run = promisify(execFile)
 const REPO = 'yjzhng/ProteomeFlow'
@@ -108,14 +110,20 @@ function adminFolder(): string | undefined {
 }
 
 
-/** The newest release (github.com's /releases/latest redirects to its tag page): its tag and
- *  version, and that page. */
-export async function latestRelease(): Promise<{ tag: string; version: string; url: string }> {
-  const url = await redirectOf(`https://github.com/${REPO}/releases/latest`)
-  const m = /\/releases\/tag\/([^/?#]+)$/.exec(url)
-  if (!m) throw new Error('No release is published yet.')
-  const tag = decodeURIComponent(m[1])
-  return { tag, version: tag.replace(/^v/, ''), url }
+const releases = `https://github.com/${REPO}/releases`
+
+async function checkChannel(beta: boolean): Promise<ChannelResult> {
+  try {
+    if (!beta) return parseReleaseRedirect(await redirectOf(`${releases}/latest`), releases)
+    const response = await net.fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(10000)
+    })
+    if (!response.ok) throw new Error(`GitHub answered ${response.status}.`)
+    return newestBeta(await response.json(), releases, unsupportedReason() ? undefined : assetName)
+  } catch (e) {
+    return { error: (e as Error).message }
+  }
 }
 
 /** Where `url` redirects to (net.fetch follows a redirect without saying where it went, so a
@@ -164,22 +172,20 @@ const workDir = (): string => join(app.getPath('temp'), `${NAME}-update`)
 const macStaging = (): string =>
   adminFolder() ? join(workDir(), `${NAME}.app`) : join(dirname(macBundle()), `.${NAME}-update.app`)
 
-async function download(): Promise<void> {
-  if (state.phase === 'downloading') return
+async function download(requested: string): Promise<void> {
+  if (state.phase === 'downloading' || state.phase === 'ready') return
   const why = unsupportedReason()
   if (why) throw new Error(why)
-  setState({ phase: 'downloading' })
-  const { tag, version } = await latestRelease()
-  if (!isNewerRelease(version, pkg.version))
-    throw new Error(`v${pkg.version} is already the latest.`)
-  if (staged?.version === version) return setState({ phase: 'ready', version })
+  if (typeof requested !== 'string' || !/^\d+\.\d+\.\d+(-beta\.\d+)?$/.test(requested) ||
+      !isNewerRelease(requested, pkg.version)) throw new Error('Choose a newer release.')
+  setState({ phase: 'downloading', version: requested, percent: 0 })
+  const { tag, version } = confirmRelease(requested, await checkChannel(requested.includes('-beta.')))
   const name = assetName(version)
 
   const dir = workDir()
   rmSync(dir, { recursive: true, force: true })
   await mkdir(dir, { recursive: true })
   const file = join(dir, name)
-  setState({ phase: 'downloading', version, percent: 0 })
   const [sha, want] = await Promise.all([
     fetchTo(
       `https://github.com/${REPO}/releases/download/${encodeURIComponent(tag)}/${name}`,
@@ -355,23 +361,20 @@ export function quitCancelled(): void {
 
 export function initAutoUpdate(): void {
   cleanUp()
-  ipcMain.handle('update:latest', async () => {
-    try {
-      return await latestRelease()
-    } catch (e) {
-      return { error: (e as Error).message }
-    }
+  ipcMain.handle('update:latest', (_, beta: boolean) => {
+    if (state.phase === 'error') setState({ phase: 'idle' })
+    return checkChannel(beta === true)
   })
   ipcMain.handle('update:state', (): UpdateState => ({
     ...state,
     unsupported: unsupportedReason() ?? undefined,
     admin: adminFolder()
   }))
-  ipcMain.handle('update:download', async (): Promise<void> => {
+  ipcMain.handle('update:download', async (_, version: string): Promise<void> => {
     try {
-      await download()
+      await download(version)
     } catch (e) {
-      setState({ phase: 'error', message: (e as Error).message })
+      setState({ phase: 'error', version, message: (e as Error).message })
     }
   })
   ipcMain.handle('update:install', (): void => {

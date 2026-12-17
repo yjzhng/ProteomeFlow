@@ -23,7 +23,7 @@ import { useUiTheme } from '../ui/app/useUiTheme'
 import type { UpdateInfo } from '../ui/app/useUpdateCheck'
 import { AppCard } from './Home'
 import { LayoutPicker } from './NavLayout'
-import { UpdateStatus } from './NavUpdate'
+import { ReleaseVersions, UpdateStatus } from './NavUpdate'
 import { DEFAULT_STEPS, plotEntriesAfter } from './plotDefaults'
 import { styles } from './styles'
 
@@ -353,15 +353,17 @@ export function PlotDefaults({ step }: { step: NodeKind }): ReactNode {
   )
 }
 export function SettingsPopover({
+  initialTab,
   onClose,
   update,
-  silenced,
-  onToggleSilence
+  stableOnly,
+  onToggleStableOnly
 }: {
+  initialTab: 'appearance' | 'about'
   onClose: () => void
   update: UpdateInfo
-  silenced: boolean
-  onToggleSilence: () => void
+  stableOnly: boolean
+  onToggleStableOnly: () => void
 }) {
   const preference = useUiTheme((s) => s.preference)
   const setPreference = useUiTheme((s) => s.setPreference)
@@ -382,8 +384,8 @@ export function SettingsPopover({
   const DPI_OPTS = DPI_CHOICES.map((d) => ({ v: String(d), label: `${d} dpi` }))
   const [active, setActive] = useState<
     'appearance' | 'plots' | 'plotDefaults' | 'export' | 'database' | 'about'
-  >('appearance')
-  const showDot = update.updateAvailable && !silenced
+  >(initialTab)
+  const showDot = stableOnly ? update.stableAvailable : update.updateAvailable
   const APPEARANCE = [
     { v: 'light', label: '☀ Light' },
     { v: 'dark', label: '☾ Dark' },
@@ -631,19 +633,20 @@ export function SettingsPopover({
               <>
                 <h2 style={styles.settingsContentTitle}>About</h2>
                 {/* The namecard; the update status follows in full, so no tag on it here. */}
-                <AppCard update={update} showUpdate={false} />
+                <AppCard about update={update} showUpdate={false} />
                 {/* Updates: check again, and what the check found. */}
                 <div style={{ ...styles.settingsSubTitle, marginTop: 24 }}>Updates</div>
                 <div style={styles.updateActions}>
                   <button
                     style={styles.updateButton}
                     onClick={update.check}
-                    disabled={update.checking}
+                    disabled={update.checking || update.install.phase === 'downloading' || update.install.phase === 'ready'}
                   >
                     Check now
                   </button>
                   <UpdateStatus update={update} />
                 </div>
+                <ReleaseVersions update={update} />
                 {update.updateAvailable && update.install.unsupported && (
                   <div style={{ ...styles.aboutMuted, marginTop: 8 }}>
                     {update.install.unsupported}
@@ -655,8 +658,8 @@ export function SettingsPopover({
                   </div>
                 )}
                 <label style={{ ...styles.silenceRow, marginTop: 14 }}>
-                  <span>Silence update dot</span>
-                  <input type="checkbox" checked={silenced} onChange={onToggleSilence} />
+                  <span>Notify stable update only</span>
+                  <input type="checkbox" checked={stableOnly} onChange={onToggleStableOnly} />
                 </label>
               </>
             )}

@@ -22,12 +22,14 @@
  *  the template's, and counts as none. */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { isNewerRelease } from '../src/shared/releaseVersion'
 
 export interface Citation {
   /** the full reference, as written in the fenced block */
   reference: string
   /** a bare DOI (10.xxxx/yyyy), when the section names one */
   doi: string | null
+  bibtex?: string
 }
 
 /** The "Cite this software" section of a Markdown document, parsed; null when it has none (or the
@@ -53,33 +55,28 @@ export function parseCitation(
   return reference ? { reference, doi } : null
 }
 
-/** `1.2.10` → [1, 2, 10], for ordering versions. */
-const parts = (v: string): number[] => v.split('.').map((n) => parseInt(n, 10) || 0)
-const compare = (a: string, b: string): number => {
-  const pa = parts(a)
-  const pb = parts(b)
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const d = (pa[i] ?? 0) - (pb[i] ?? 0)
-    if (d) return d
-  }
-  return 0
-}
-
 /** The citation for `version`: from the newest release notes, up to that version, that give one
  *  (releases/v<x.y.z>.md). null when none does yet. */
 export function readCitation(root: string, version: string, year: string): Citation | null {
   const dir = join(root, 'releases')
   if (!existsSync(dir)) return null
   const versions = readdirSync(dir)
-    .map((f) => /^v(\d+(?:\.\d+)*)\.md$/.exec(f)?.[1])
-    .filter((v): v is string => !!v && compare(v, version) <= 0)
-    .sort((a, b) => compare(b, a))
+    .map((f) => /^v(\d+\.\d+\.\d+(?:-beta\.\d+)?)\.md$/.exec(f)?.[1])
+    .filter((v): v is string => !!v && !isNewerRelease(v, version))
+    .sort((a, b) => (isNewerRelease(a, b) ? -1 : isNewerRelease(b, a) ? 1 : 0))
   for (const v of versions) {
     const c = parseCitation(readFileSync(join(dir, `v${v}.md`), 'utf8'), {
       VERSION: version,
       YEAR: year
     })
-    if (c) return c
+    if (!c) continue
+    // Only use the BibTeX entry supplied alongside this paper.
+    const file = join(dir, `v${v}.bib`)
+    if (existsSync(file)) {
+      const text = readFileSync(file, 'utf8')
+      if (text.trim()) c.bibtex = text
+    }
+    return c
   }
   return null
 }

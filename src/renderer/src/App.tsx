@@ -52,19 +52,19 @@ export default function App() {
   const customAccent = useUiTheme((s) => s.customAccent)
   const view = useAppView((s) => s.view)
   const uiStyle = useAppSettings((s) => s.uiStyle)
-  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState<false | 'appearance' | 'about'>(false)
   const [guideOpen, setGuideOpen] = useState(false)
   // Update check drives a notification dot on the settings gear + the About section.
-  const update = useUpdateCheck()
-  const [silenced, setSilenced] = useState(() => {
+  const update = useUpdateCheck(() => setSettingsOpen('about'))
+  const [stableOnly, setStableOnly] = useState(() => {
     try {
       return localStorage.getItem('proteomeflow.silenceUpdates') === '1'
     } catch {
       return false
     }
   })
-  const toggleSilence = (): void =>
-    setSilenced((s) => {
+  const toggleStableOnly = (): void =>
+    setStableOnly((s) => {
       const next = !s
       try {
         localStorage.setItem('proteomeflow.silenceUpdates', next ? '1' : '0')
@@ -73,7 +73,7 @@ export default function App() {
       }
       return next
     })
-  const showUpdateDot = update.updateAvailable && !silenced
+  const showUpdateDot = stableOnly ? update.stableAvailable : update.updateAvailable
 
   const projectOpen = useGraph((s) => s.projectOpen)
   // A project still loading: named in the notice, by its file name.
@@ -152,9 +152,9 @@ export default function App() {
           <IconGuide />
         </button>
         <button
-          data-open={settingsOpen}
+          data-open={!!settingsOpen}
           style={{ ...styles.navBtn, position: 'relative' }}
-          onClick={() => setSettingsOpen((o) => !o)}
+          onClick={() => setSettingsOpen((o) => o ? false : 'appearance')}
           title={showUpdateDot ? `Settings — v${update.latest} available` : 'Settings'}
           aria-label={showUpdateDot ? 'Settings (update available)' : 'Settings'}
         >
@@ -163,10 +163,11 @@ export default function App() {
         </button>
         {settingsOpen && (
           <SettingsPopover
+            initialTab={settingsOpen}
             onClose={() => setSettingsOpen(false)}
             update={update}
-            silenced={silenced}
-            onToggleSilence={toggleSilence}
+            stableOnly={stableOnly}
+            onToggleStableOnly={toggleStableOnly}
           />
         )}
         {guideOpen && <UserGuide onClose={() => setGuideOpen(false)} />}

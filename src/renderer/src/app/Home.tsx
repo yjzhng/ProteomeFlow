@@ -1,3 +1,4 @@
+import { IconGitHub } from './IconGitHub'
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import appLogo from '../assets/logo-256.png'
@@ -57,19 +58,31 @@ export function IconPaper({ size = 13 }: { size?: number }) {
     </svg>
   )
 }
-export function IconGitHub() {
-  // GitHub mark — the source repository.
+export const WEBSITE_URL = 'https://yjzhng.github.io/open-bioware/apps/proteomeflow/'
+function PublicationButton({ compact = false }: { compact?: boolean }) {
+  const doi = __APP_CITATION__?.doi
   return (
-    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
-    </svg>
+    <button
+      className={compact ? undefined : 'oe-press oe-home-action oe-guide-btn'}
+      style={{
+        ...(compact
+          ? { ...styles.homeLink, background: 'transparent', cursor: 'pointer' }
+          : { ...styles.homeSecondary, ...styles.homeGuideBtn }),
+        ...(doi ? null : styles.homeGuideOff)
+      }}
+      disabled={!doi}
+      onClick={() => doi && window.open(`https://doi.org/${doi}`, '_blank', 'noreferrer')}
+      title={doi ? `The publication (https://doi.org/${doi})` : 'Publication — not available yet'}
+    >
+      <IconPaper size={compact ? 13 : 15} />
+      Publication
+    </button>
   )
 }
-export const WEBSITE_URL = 'https://yjzhng.github.io/open-bioware/apps/proteomeflow/'
-/** The app's Website and GitHub buttons (part of the namecard, AppCard). */
-export function AppLinks() {
+
+export function AppLinks({ about = false }: { about?: boolean }) {
   return (
-    <div style={styles.homeLinks}>
+    <div style={{ ...styles.homeLinks, flexWrap: 'wrap' }}>
       <a href={WEBSITE_URL} target="_blank" rel="noreferrer" style={styles.homeLink}>
         <IconGlobe />
         Website
@@ -78,57 +91,86 @@ export function AppLinks() {
         <IconGitHub />
         GitHub
       </a>
+      {about && <PublicationButton compact />}
     </div>
   )
 }
-/** The namecard's "Cite this software": the reference (and DOI) from this version's release notes,
- *  baked in at build time (config/citation.ts), with a copy button — or a note that there's none
- *  yet. */
 export function AppCitation() {
   const [copied, setCopied] = useState(false)
+  const [error, setError] = useState('')
   const cite = __APP_CITATION__
+  if (!cite)
+    return (
+      <>
+        <div style={styles.recentHead}>Cite this software</div>
+        <div style={{ ...styles.homeCard, ...styles.citeCard }}>
+          <p style={styles.citeNone}>No reference available yet.</p>
+        </div>
+      </>
+    )
+  const saveBibTeX = async (): Promise<void> => {
+    if (!cite.bibtex) return
+    setError('')
+    try {
+      const path = await window.api.pickSavePath({
+        defaultPath: 'ProteomeFlow-paper.bib',
+        ext: 'bib',
+        typeName: 'BibTeX'
+      })
+      if (path) await window.api.writeWorkflow(path, cite.bibtex)
+    } catch {
+      setError('Couldn’t save the citation. Try another folder.')
+    }
+  }
   const copy = (): void => {
-    if (!cite) return
-    void window.api.copyText(cite.reference).then(() => {
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), NOTICE_MS.done)
-    })
+    setError('')
+    void window.api
+      .copyText(cite.reference)
+      .then(() => {
+        setCopied(true)
+        window.setTimeout(() => setCopied(false), NOTICE_MS.done)
+      })
+      .catch(() => setError('Couldn’t copy the reference.'))
   }
   return (
     <>
       <div style={styles.recentHead}>Cite this software</div>
       <div style={{ ...styles.homeCard, ...styles.citeCard }}>
-        {cite ? (
-          <>
-            <p style={styles.citeRef}>{cite.reference}</p>
-            <div style={styles.citeFoot}>
-              {/* doi.org resolves the DOI to the publication's page. */}
-              {cite.doi && (
-                <span style={styles.citeDoi}>
-                  DOI:{' '}
-                  <a
-                    href={`https://doi.org/${cite.doi}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={styles.citeDoiLink}
-                    title={`Open the publication (https://doi.org/${cite.doi})`}
-                  >
-                    {cite.doi}
-                  </a>
-                </span>
-              )}
-              <button
-                style={{ ...styles.homeLink, ...styles.citeCopy }}
-                onClick={copy}
-                title="Copy the reference"
+        <p style={styles.citeRef}>{cite.reference}</p>
+        <div style={styles.citeFoot}>
+          {/* doi.org resolves the DOI to the publication's page. */}
+          {cite.doi && (
+            <span style={styles.citeDoi}>
+              DOI:{' '}
+              <a
+                href={`https://doi.org/${cite.doi}`}
+                target="_blank"
+                rel="noreferrer"
+                style={styles.citeDoiLink}
+                title={`Open the publication (https://doi.org/${cite.doi})`}
               >
-                {copied ? '✓ Copied' : 'Copy'}
-              </button>
-            </div>
-          </>
-        ) : (
-          <p style={styles.citeNone}>No reference available yet.</p>
-        )}
+                {cite.doi}
+              </a>
+            </span>
+          )}
+          <button
+            style={{ ...styles.homeLink, ...styles.citeCopy }}
+            onClick={copy}
+            title="Copy the reference"
+          >
+            {copied ? '✓ Copied' : 'Copy'}
+          </button>
+          {cite.bibtex && (
+            <button
+              style={{ ...styles.homeLink, ...styles.citeCopy, marginLeft: 0 }}
+              onClick={() => void saveBibTeX()}
+              title="Save the paper citation as a BibTeX file"
+            >
+              BibTeX
+            </button>
+          )}
+        </div>
+        {error && <StatusNote kind="error">{error}</StatusNote>}
       </div>
     </>
   )
@@ -139,7 +181,6 @@ export function AppCitation() {
  *  and Publication (the paper, by the DOI in this version's citation — config/citation.ts —
  *  disabled until there is one). */
 export function HomeGuides({ onGuide }: { onGuide: () => void }) {
-  const doi = __APP_CITATION__?.doi
   const startTutorial = useTutorial((s) => s.start)
   return (
     <>
@@ -163,22 +204,7 @@ export function HomeGuides({ onGuide }: { onGuide: () => void }) {
           <IconGuide size={15} />
           Documentation
         </button>
-        <button
-          className="oe-press oe-home-action oe-guide-btn"
-          style={{
-            ...styles.homeSecondary,
-            ...styles.homeGuideBtn,
-            ...(doi ? null : styles.homeGuideOff)
-          }}
-          disabled={!doi}
-          onClick={() => doi && window.open(`https://doi.org/${doi}`, '_blank', 'noreferrer')}
-          title={
-            doi ? `The publication (https://doi.org/${doi})` : 'Publication — not available yet'
-          }
-        >
-          <IconPaper size={15} />
-          Publication
-        </button>
+        <PublicationButton />
       </div>
     </>
   )
@@ -534,12 +560,14 @@ export function Home({
  *  cite it. The same card on the home page's left column and in Settings → About; `children` go
  *  between the name and the citation (the home page's Getting started section). */
 export function AppCard({
+  about = false,
   update,
   showUpdate,
   children
 }: {
   update: UpdateInfo
   showUpdate: boolean
+  about?: boolean
   children?: ReactNode
 }) {
   return (
@@ -552,7 +580,7 @@ export function AppCard({
             v{__APP_VERSION__}
             {showUpdate && <UpdateTag update={update} />}
           </div>
-          <AppLinks />
+          <AppLinks about={about} />
         </div>
       </div>
       {children}

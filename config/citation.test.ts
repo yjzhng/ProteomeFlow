@@ -63,3 +63,21 @@ describe('readCitation', () => {
     expect(readCitation(root, '0.8.0', '2026')).toBeNull()
   })
 })
+
+it('uses only the paper and its matching BibTeX entry, including for beta releases', () => {
+  const root = mkdtempSync(join(tmpdir(), 'paper-'))
+  const dir = join(root, 'releases')
+  mkdirSync(dir)
+  writeFileSync(join(root, 'CITATION.cff'), 'title: Software')
+  const paper = (title: string) => '## Cite this software\n\n```text\n' + title + '\n```\n'
+  writeFileSync(join(dir, 'v1.0.0.md'), paper('Stable paper'))
+  writeFileSync(join(dir, 'v1.0.0-beta.2.md'), paper('Beta paper'))
+  writeFileSync(join(dir, 'v1.0.0-beta.2.bib'), '@article{paper}')
+  expect(readCitation(root, '1.0.0-beta.1', '2026')).toBeNull()
+  expect(readCitation(root, '1.0.0-beta.3', '2026')).toEqual({
+    reference: 'Beta paper',
+    doi: null,
+    bibtex: '@article{paper}'
+  })
+  expect(readCitation(root, '1.0.0', '2026')).toEqual({ reference: 'Stable paper', doi: null })
+})

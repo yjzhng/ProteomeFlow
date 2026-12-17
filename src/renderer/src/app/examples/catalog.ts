@@ -70,7 +70,7 @@ export const EXAMPLES: Example[] = [
   {
     id: 'basic',
     title: 'Basic comparison',
-    blurb: 'HeLa with an E. coli spike-in, two amounts',
+    blurb: 'HeLa with E.coli spike-ins',
     ref: 'Cox et al. 2014',
     source: 'MaxLFQ benchmark · Cox et al. 2014, Mol Cell Proteomics · PRIDE PXD000279',
     doi: '10.1074/mcp.M113.031591',

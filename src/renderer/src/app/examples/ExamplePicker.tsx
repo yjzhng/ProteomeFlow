@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 
 import { PALETTES } from '../../ui/app/theme'
 import { useUiTheme } from '../../ui/app/useUiTheme'
+import { Chevron } from '../../ui/controls/Chevron'
 import { placeMenu } from '../../ui/controls/placeMenu'
 import { styles } from '../styles'
 import { EXAMPLES } from './catalog'
@@ -20,7 +21,12 @@ export function ExamplePicker({ style }: { style: CSSProperties }): ReactNode {
     <>
       <button
         className="oe-press oe-home-action"
-        style={style}
+        style={{
+          ...style,
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 10
+        }}
         aria-haspopup="menu"
         aria-expanded={!!at}
         title="Open a ready-made project on published data"
@@ -32,7 +38,8 @@ export function ExamplePicker({ style }: { style: CSSProperties }): ReactNode {
           setAt({ ...place, left: Math.max(8, r.right - MENU_W), width: MENU_W })
         }}
       >
-        Example project
+        <span style={{ ...line, flex: '1 1 auto', textAlign: 'center' }}>Example project</span>
+        <Chevron deg={at ? -90 : 90} color="currentColor" />
       </button>
       {at &&
         createPortal(
@@ -58,7 +65,7 @@ export function ExamplePicker({ style }: { style: CSSProperties }): ReactNode {
                   {/* the reference never cut: only the description gives way */}
                   <div style={{ ...desc, color: p.textMuted }}>
                     <span style={line}>{ex.blurb}</span>
-                    <span style={ref}>· {ex.ref}</span>
+                    <span style={ref}>({ex.ref})</span>
                   </div>
                 </button>
               ))}

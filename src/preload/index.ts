@@ -1,3 +1,4 @@
+import type { ChannelResult } from '../shared/releaseVersion'
 import { contextBridge, ipcRenderer } from 'electron'
 
 export interface OpenFileResult {
@@ -511,14 +512,13 @@ const api = {
   /** The error log's last `lines` entries. */
   logTail: (lines?: number): Promise<string> => ipcRenderer.invoke('log:tail', lines),
 
-  /** The newest release (its tag, version and page), or why it couldn't be found. */
-  latestRelease: (): Promise<{ tag: string; version: string; url: string } | { error: string }> =>
-    ipcRenderer.invoke('update:latest'),
+  /** Check one channel independently so About can display both. */
+  latestRelease: (beta = false): Promise<ChannelResult> => ipcRenderer.invoke('update:latest', beta),
   /** The in-app update's state now (Settings › About › Updates). */
   updateState: (): Promise<UpdateState> => ipcRenderer.invoke('update:state'),
-  /** Download the latest release's installer for this computer (its progress and outcome come
+  /** Download the selected release's installer for this computer (its progress and outcome come
    *  through onUpdateState). */
-  downloadUpdate: (): Promise<void> => ipcRenderer.invoke('update:download'),
+  downloadUpdate: (version: string): Promise<void> => ipcRenderer.invoke('update:download', version),
   /** Quit and install the downloaded update, then start the new version. */
   installUpdate: (): Promise<void> => ipcRenderer.invoke('update:install'),
   /** Subscribe to the in-app update's state; returns an unsubscribe fn. */
