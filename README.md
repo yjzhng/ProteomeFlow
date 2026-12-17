@@ -177,9 +177,7 @@ On macOS you can also double-click `ProteomeFlow Dev.app`, which runs `npm run d
 
 ## Contributing
 
-Bug reports and pull requests are welcome. Please open an issue first to discuss larger changes.
-In the app, **Help → Copy Diagnostics** copies recent errors with app and system details, ready to
-paste into a bug report.
+See the [contributing guide](CONTRIBUTING.md) to report a bug, suggest a feature or submit a pull request.
 
 ## Built with
 
